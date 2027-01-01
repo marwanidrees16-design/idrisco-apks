@@ -488,7 +488,7 @@
     }
 
   
-    /* === IDRISCO 2027 v122 UNIFIED DESIGN & PERFORMANCE === */
+    /* === IDRISCO 2027 v124 UNIFIED DESIGN & PERFORMANCE === */
     button { transition: transform 0.12s ease, opacity 0.12s ease; }
     .overflow-y-auto > div { contain: layout style; }
 
@@ -557,7 +557,7 @@
     }
   </style>
 
-<style id='ota-v122-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
+<style id='ota-v124-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
 </head>
 <body>
   <div class="app-shell flex flex-col">
@@ -630,7 +630,7 @@
 
         <div id="pin-lock-box" style="background:rgba(7,22,24,0.86);border:1px solid rgba(255,255,255,0.16);box-shadow:0 24px 60px rgba(0,0,0,0.5);" class="w-full max-w-sm rounded-[32px] p-5 space-y-4">
           <div class="space-y-0.5">
-            <p class="text-base font-extrabold text-white">تسجيل دخول المندوب <span style="background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);" class="text-[10px] font-extrabold text-amber-300 px-2 py-0.5 rounded-full mr-1">v122</span></p>
+            <p class="text-base font-extrabold text-white">تسجيل دخول المندوب <span style="background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);" class="text-[10px] font-extrabold text-amber-300 px-2 py-0.5 rounded-full mr-1">v124</span></p>
             <p class="text-xs text-emerald-200/90">أدخل رمز المرور المكون من 4 أرقام</p>
           </div>
           <div class="flex items-center justify-center gap-3">
@@ -689,7 +689,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">EDRISCO PRO 2027</h1><span class="text-[9px] font-bold bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 px-1.5 py-0.5 rounded-md shrink-0">v122</span>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">EDRISCO PRO 2027</h1><span class="text-[9px] font-bold bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 px-1.5 py-0.5 rounded-md shrink-0">v124</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="متصل بالمزامنة"></span>
           </div>
           <p id="header-rep-name" class="text-[11px] sm:text-xs text-amber-200/95 leading-tight truncate">المندوب: محمد الخليلي</p>
@@ -1849,7 +1849,7 @@
           else { try { localStorage.removeItem('idrisco_pending_inv_sync_v1'); } catch (e) {} }
         });
         this.fbPut('expenses', { list: data.expenses || [], updatedAt: ts, by: this.clientId });
-        this.fbPut('ping', { role: 'rep', repName: data.repName || '', ts });
+        const _rEm = (window.IdriscoAuth && window.IdriscoAuth.getEmail) ? window.IdriscoAuth.getEmail() : ''; this.fbPut('ping', { role: 'rep', repName: data.repName || '', repEmail: _rEm, ts });
       },
       async pushExceptionRequest(ex) {
         ensureRepNotifPermissionOnAction();
@@ -2908,7 +2908,7 @@
         main.prepend(navWrap);
         document.getElementById('btn-top-back-hub')?.addEventListener('click', () => setTab('reports'));
       }
-      if (availableRepUpdate && availableRepUpdate.apkUrl && main) {
+      if (false && availableRepUpdate && availableRepUpdate.apkUrl && main) {
         const upBanner = document.createElement('div');
         upBanner.className = 'bg-gradient-to-l from-emerald-600 to-emerald-800 text-white rounded-2xl px-3.5 py-2.5 mb-3 flex items-center justify-between gap-2 shadow-md';
         upBanner.innerHTML = `<div class="min-w-0"><p class="text-xs font-extrabold">🚀 يتوفر تحديث جديد (${escapeHtml(availableRepUpdate.version || 'جديد')})</p><p class="text-[10px] text-emerald-100 truncate">${escapeHtml(availableRepUpdate.notes || 'اضغط لتنزيل وتثبيت النسخة الجديدة')}</p></div><button type="button" id="btn-rep-install-update" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-xl shrink-0">تحديث الآن</button>`;
@@ -8873,7 +8873,7 @@
               <h2 class="text-base font-extrabold truncate">${escapeHtml(state.repName || 'المندوب')}</h2>
               <p class="text-xs text-emerald-200 truncate">${escapeHtml(state.companyName || 'ادريسكو للتجارة والتوزيع')} • ${escapeHtml(state.repPhone || '')}</p>
             </div>
-            <span class="text-[10px] font-bold bg-emerald-400/20 px-2 py-1 rounded-lg">v122</span>
+            <span class="text-[10px] font-bold bg-emerald-400/20 px-2 py-1 rounded-lg">v124</span>
           </div>
 
           ${(state.reps && state.reps.length > 0) ? `
@@ -9699,9 +9699,9 @@
 
 
 <script>
-/* ===== EDRISCO v122 Firebase Auth Module (rep) ===== */
+/* ===== EDRISCO v124 Firebase Auth Module (rep) ===== */
 window.IdriscoAuth = (function() {
-  const STORE_KEY = 'idrisco_auth_session_v122_rep';
+  const STORE_KEY = 'idrisco_auth_session_v124_rep';
   const ADMIN_EMAIL = 'admin@idrisco.app';
   const ROLE = 'rep';
 
@@ -9843,12 +9843,14 @@ window.IdriscoAuth = (function() {
     const em = getEmail();
     const wrap = document.createElement('div');
     wrap.id = 'idrisco-auth-modal';
-    wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(2,29,23,0.78);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:inherit;';
+    wrap.style.cssText = em
+      ? 'position:fixed;inset:0;z-index:99999;background:rgba(2,29,23,0.82);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:inherit;'
+      : 'position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 20% 10%, rgba(16,185,129,0.28), transparent 45%),linear-gradient(160deg,#021d17 0%,#063a2e 48%,#0b1526 100%);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:inherit;';
     wrap.innerHTML = `
       <div style="width:100%;max-width:380px;background:#ffffff;color:#0f172a;border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.45);border:2px solid #059669;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <h3 style="margin:0;font-size:15px;font-weight:900;color:#064e3b;">تسجيل دخول المندوب (Firebase)</h3>
-          <button type="button" id="ia-close" style="border:none;background:#f1f5f9;color:#0f172a;border-radius:10px;width:30px;height:30px;font-weight:900;cursor:pointer;">✕</button>
+          ${em ? '<button type="button" id="ia-close" style="border:none;background:#f1f5f9;color:#0f172a;border-radius:10px;width:30px;height:30px;font-weight:900;cursor:pointer;">✕</button>' : '<span style="font-size:10px;font-weight:800;color:#065f46;background:#d1fae5;padding:3px 8px;border-radius:999px;">مطلوب مرة واحدة</span>'}
         </div>
         ${em ? `
           <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:12px;">
@@ -9871,10 +9873,11 @@ window.IdriscoAuth = (function() {
       </div>
     `;
     document.body.appendChild(wrap);
-    document.getElementById('ia-close').onclick = () => wrap.remove();
-    wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.remove(); });
+    const clBtn = document.getElementById('ia-close');
+    if (clBtn) clBtn.onclick = () => wrap.remove();
+    wrap.addEventListener('click', (e) => { if (e.target === wrap && getEmail()) wrap.remove(); });
     const lo = document.getElementById('ia-logout');
-    if (lo) lo.onclick = () => { signOut(); wrap.remove(); };
+    if (lo) lo.onclick = () => { signOut(); wrap.remove(); openModal(); };
     const rf = document.getElementById('ia-refresh');
     if (rf) rf.onclick = async () => {
       rf.textContent = 'جارٍ التجديد...';
@@ -9929,6 +9932,7 @@ window.IdriscoAuth = (function() {
   window.addEventListener('load', () => {
     mountBadge();
     ensureFreshToken();
+    if (!getEmail()) openModal();
   });
 
   return { signIn, refresh, ensureFreshToken, signOut, getToken, getEmail, openModal, updateBadge, ADMIN_EMAIL };

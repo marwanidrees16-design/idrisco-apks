@@ -1,4 +1,4 @@
-const CACHE_NAME = 'idrisco-manager-ota-v122';
+const CACHE_NAME = 'idrisco-mandoub-ota-v124';
 const CORE_ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {

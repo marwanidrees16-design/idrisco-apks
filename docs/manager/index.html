@@ -168,7 +168,7 @@
       contain-intrinsic-size: 130px;
     }
   
-    /* === IDRISCO 2027 v122 UNIFIED DESIGN & PERFORMANCE === */
+    /* === IDRISCO 2027 v124 UNIFIED DESIGN & PERFORMANCE === */
     :root {
       --idr-emerald-950: #022c22;
       --idr-emerald-800: #065f46;
@@ -254,14 +254,14 @@
     }
   </style>
 
-<style id='ota-v122-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
+<style id='ota-v124-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Manager Lock / Splash Screen (v122 Executive Design) -->
+    <!-- Manager Lock / Splash Screen (v124 Executive Design) -->
     <section id="mgr-lock-screen" style="position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 20% 10%, rgba(16,185,129,0.28), transparent 45%),radial-gradient(circle at 85% 90%, rgba(245,158,11,0.22), transparent 45%),linear-gradient(160deg,#021d17 0%,#063a2e 48%,#0b1526 100%);" class="mobile-safe-top mobile-safe-bottom text-white flex flex-col items-center justify-between px-4 py-5 sm:p-8 text-center overflow-y-auto">
       <div class="w-full max-w-md flex justify-between items-center shrink-0">
-        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(251,191,36,0.45);" class="text-[11px] sm:text-xs font-extrabold text-amber-300 px-3.5 py-1.5 rounded-full tracking-wide">بوابة الإدارة • v122</span>
+        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(251,191,36,0.45);" class="text-[11px] sm:text-xs font-extrabold text-amber-300 px-3.5 py-1.5 rounded-full tracking-wide">بوابة الإدارة • v124</span>
         <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);" class="text-[11px] sm:text-xs font-bold text-emerald-100/90 px-3 py-1.5 rounded-full">إدريسكو • الأردن</span>
       </div>
 
@@ -323,7 +323,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v122</span>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v124</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="متصل بالمزامنة"></span>
           </div>
           <p id="mgr-rep-subtitle" class="text-[11px] text-amber-300 truncate">متابعة المندوب: محمد الخليلي</p>
@@ -855,7 +855,7 @@
         this.fbPut('products', { list: mgrState.products || [], updatedAt: ts, by: this.clientId });
         this.fbPut('reps', { list: mgrState.reps || [], updatedAt: ts, by: this.clientId });
         this.fbPut('rep_stocks', { map: mgrState.repStocks || {}, updatedAt: ts, by: this.clientId });
-        // v122: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
+        // v124: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
         this.fbPut('settings', {
           repTarget: mgrState.repTarget,
           maxDiscountPct: mgrState.maxDiscountPct !== undefined ? mgrState.maxDiscountPct : 5,
@@ -1617,10 +1617,10 @@
       });
 
       container.innerHTML = `
-        ${!IS_DESKTOP_APP && availableMgrUpdate && availableMgrUpdate.apkUrl ? `
+        ${false ? `
           <div class="bg-gradient-to-l from-emerald-600 to-emerald-800 text-white rounded-2xl p-3 shadow-md flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v122)</p>
+              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v124)</p>
               <p class="text-[10px] text-sky-100 truncate">${escapeHtml(availableMgrUpdate.notes || 'اضغط لتنزيل وتثبيت التحديث')}</p>
             </div>
             <button type="button" id="btn-mgr-install-update" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-xl shrink-0">تحديث الآن</button>
@@ -2167,7 +2167,7 @@
           const repsList = Array.isArray(mgrState.reps) ? mgrState.reps : [];
           let restoredTotalUnits = 0;
           candidates.forEach(inv => {
-            // v122: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
+            // v124: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
             const cleanRepName = String(inv.repName || '').trim();
             const matchedRep = repsList.find(r => r && r.id === inv.repId)
               || repsList.find(r => r && String(r.name || '').trim() === cleanRepName)
@@ -2235,7 +2235,7 @@
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-rose-700 flex items-center gap-1.5">
                 <i data-lucide="lock" class="w-4 h-4"></i>
-                <span>إغلاق اليوم وحفظ التقرير الكامل (v122)</span>
+                <span>إغلاق اليوم وحفظ التقرير الكامل (v124)</span>
               </h3>
               <button type="button" id="mcd-cancel" class="text-xs font-bold text-slate-500 px-2 py-1">إلغاء</button>
             </div>
@@ -4122,7 +4122,7 @@
     });
 
     document.getElementById('btn-mgr-unlock').addEventListener('click', tryUnlock);
-    // v122: PC Keyboard support for PIN lock screen
+    // v124: PC Keyboard support for PIN lock screen
     document.addEventListener('keydown', (ev) => {
       const lk = document.getElementById('mgr-lock-screen');
       if (!lk || lk.classList.contains('hidden')) return;
@@ -4476,7 +4476,7 @@
       document.body.appendChild(wrap);
     }
 
-    // === v122: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
+    // === v124: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
     window.buildIdriscoDailyClosure = function(invList, expList, dateStr, closedBy) {
       const invs = Array.isArray(invList) ? invList.filter(Boolean) : [];
       const exps = Array.isArray(expList) ? expList.filter(Boolean) : [];
@@ -4610,9 +4610,9 @@
   </script>
 
 <script>
-/* ===== EDRISCO v122 Firebase Auth Module (manager) ===== */
+/* ===== EDRISCO v124 Firebase Auth Module (manager) ===== */
 window.IdriscoAuth = (function() {
-  const STORE_KEY = 'idrisco_auth_session_v122_manager';
+  const STORE_KEY = 'idrisco_auth_session_v124_manager';
   const ADMIN_EMAIL = 'admin@idrisco.app';
   const ROLE = 'manager';
 
@@ -4754,12 +4754,14 @@ window.IdriscoAuth = (function() {
     const em = getEmail();
     const wrap = document.createElement('div');
     wrap.id = 'idrisco-auth-modal';
-    wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(2,29,23,0.78);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:inherit;';
+    wrap.style.cssText = em
+      ? 'position:fixed;inset:0;z-index:99999;background:rgba(2,29,23,0.82);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:inherit;'
+      : 'position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 20% 10%, rgba(16,185,129,0.28), transparent 45%),linear-gradient(160deg,#021d17 0%,#063a2e 48%,#0b1526 100%);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:inherit;';
     wrap.innerHTML = `
       <div style="width:100%;max-width:380px;background:#ffffff;color:#0f172a;border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.45);border:2px solid #059669;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <h3 style="margin:0;font-size:15px;font-weight:900;color:#064e3b;">تسجيل دخول الإدارة (Firebase)</h3>
-          <button type="button" id="ia-close" style="border:none;background:#f1f5f9;color:#0f172a;border-radius:10px;width:30px;height:30px;font-weight:900;cursor:pointer;">✕</button>
+          ${em ? '<button type="button" id="ia-close" style="border:none;background:#f1f5f9;color:#0f172a;border-radius:10px;width:30px;height:30px;font-weight:900;cursor:pointer;">✕</button>' : '<span style="font-size:10px;font-weight:800;color:#065f46;background:#d1fae5;padding:3px 8px;border-radius:999px;">مطلوب مرة واحدة</span>'}
         </div>
         ${em ? `
           <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:12px;">
@@ -4782,10 +4784,11 @@ window.IdriscoAuth = (function() {
       </div>
     `;
     document.body.appendChild(wrap);
-    document.getElementById('ia-close').onclick = () => wrap.remove();
-    wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.remove(); });
+    const clBtn = document.getElementById('ia-close');
+    if (clBtn) clBtn.onclick = () => wrap.remove();
+    wrap.addEventListener('click', (e) => { if (e.target === wrap && getEmail()) wrap.remove(); });
     const lo = document.getElementById('ia-logout');
-    if (lo) lo.onclick = () => { signOut(); wrap.remove(); };
+    if (lo) lo.onclick = () => { signOut(); wrap.remove(); openModal(); };
     const rf = document.getElementById('ia-refresh');
     if (rf) rf.onclick = async () => {
       rf.textContent = 'جارٍ التجديد...';
@@ -4840,6 +4843,11 @@ window.IdriscoAuth = (function() {
   window.addEventListener('load', () => {
     mountBadge();
     ensureFreshToken();
+    if (!getEmail()) {
+      openModal();
+    } else if (typeof window.initMgrTrackedRepEmailPrompt === 'function') {
+      setTimeout(() => window.initMgrTrackedRepEmailPrompt(), 250);
+    }
   });
 
   return { signIn, refresh, ensureFreshToken, signOut, getToken, getEmail, openModal, updateBadge, ADMIN_EMAIL };
@@ -4854,6 +4862,127 @@ window.IdriscoAuth = (function() {
       }).catch(function() {});
     });
   }
+</script>
+
+<script>
+/* ===== EDRISCO v124: Track Rep by Firebase Email (Manager) ===== */
+(function() {
+  const TRACK_KEY = 'idrisco_mgr_tracked_rep_email_v1';
+  const HIST_KEY = 'idrisco_mgr_tracked_emails_hist_v1';
+
+  window.getMgrTrackedRepEmail = function() {
+    try { return String(localStorage.getItem(TRACK_KEY) || '').trim().toLowerCase(); } catch (e) { return ''; }
+  };
+
+  function getHistory() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+      const base = ['ahmad@idrisco.app', 'test@idrisco.app'];
+      const merged = Array.from(new Set([...(Array.isArray(arr) ? arr : []), ...base].map(x => String(x || '').trim().toLowerCase()).filter(Boolean)));
+      return merged.slice(0, 8);
+    } catch (e) { return ['ahmad@idrisco.app', 'test@idrisco.app']; }
+  }
+
+  function saveTrackedEmail(em) {
+    const clean = String(em || '').trim().toLowerCase();
+    try {
+      if (!clean) localStorage.removeItem(TRACK_KEY);
+      else {
+        localStorage.setItem(TRACK_KEY, clean);
+        const h = getHistory();
+        if (!h.includes(clean)) h.unshift(clean);
+        localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 8)));
+      }
+    } catch (e) {}
+    updateTrackPill();
+    try {
+      if (typeof render === 'function') render();
+      if (typeof showToast === 'function') {
+        showToast(clean ? ('تتابع الآن المندوب: ' + clean) : 'تتابع الآن: جميع المندوبين');
+      }
+    } catch (e) {}
+  }
+
+  function updateTrackPill() {
+    const pill = document.getElementById('mgr-track-email-pill');
+    if (!pill) return;
+    const em = window.getMgrTrackedRepEmail();
+    if (em) {
+      pill.style.background = '#065f46';
+      pill.style.borderColor = '#fbbf24';
+      pill.innerHTML = '📧 ' + em.split('@')[0];
+      pill.title = 'المندوب المتابع: ' + em + ' (اضغط للتغيير)';
+    } else {
+      pill.style.background = '#0f172a';
+      pill.style.borderColor = '#34d399';
+      pill.innerHTML = '📧 كل المندوبين';
+      pill.title = 'اضغط لإدخال إيميل المندوب الذي تريد متابعته';
+    }
+  }
+
+  window.openMgrTrackEmailModal = function() {
+    let old = document.getElementById('mgr-track-email-modal');
+    if (old) old.remove();
+    const cur = window.getMgrTrackedRepEmail();
+    const hist = getHistory();
+    const wrap = document.createElement('div');
+    wrap.id = 'mgr-track-email-modal';
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:99990;background:rgba(2,29,23,0.72);display:flex;align-items:center;justify-content:center;padding:16px;direction:rtl;font-family:inherit;';
+    wrap.innerHTML = `
+      <div style="width:100%;max-width:380px;background:#ffffff;color:#0f172a;border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.4);border:2px solid #059669;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:15px;font-weight:900;color:#064e3b;">متابعة مندوب بإيميله</h3>
+          <button type="button" id="mte-close" style="border:none;background:#f1f5f9;color:#0f172a;border-radius:10px;width:30px;height:30px;font-weight:900;cursor:pointer;">✕</button>
+        </div>
+        <p style="margin:0 0 10px;font-size:11.5px;color:#475569;line-height:1.5;">اكتب إيميل المندوب الذي تريد متابعته (مثال: <b>ahmad@idrisco.app</b>) — ويُحفظ تلقائياً على جهازك.</p>
+        <input id="mte-input" type="email" dir="ltr" value="${cur}" placeholder="ahmad@idrisco.app" style="width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px;outline:none;" />
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+          ${hist.map(h => `<button type="button" data-em="${h}" class="mte-chip" style="border:1px solid #10b981;background:${cur === h ? '#065f46' : '#ecfdf5'};color:${cur === h ? '#fff' : '#065f46'};border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;direction:ltr;">${h}</button>`).join('')}
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="mte-save" style="flex:1;background:linear-gradient(135deg,#047857,#065f46);color:#fff;border:none;border-radius:12px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;">متابعة هذا المندوب</button>
+          <button type="button" id="mte-all" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer;">الكل</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+    document.getElementById('mte-close').onclick = () => wrap.remove();
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) wrap.remove(); });
+    wrap.querySelectorAll('.mte-chip').forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById('mte-input').value = btn.getAttribute('data-em') || '';
+      };
+    });
+    document.getElementById('mte-save').onclick = () => {
+      const val = document.getElementById('mte-input').value.trim().toLowerCase();
+      saveTrackedEmail(val);
+      wrap.remove();
+    };
+    document.getElementById('mte-all').onclick = () => {
+      saveTrackedEmail('');
+      wrap.remove();
+    };
+  };
+
+  window.initMgrTrackedRepEmailPrompt = function() {
+    if (!window.getMgrTrackedRepEmail()) {
+      window.openMgrTrackEmailModal();
+    }
+  };
+
+  function mountTrackPill() {
+    if (document.getElementById('mgr-track-email-pill')) return;
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.id = 'mgr-track-email-pill';
+    pill.style.cssText = 'position:fixed;bottom:48px;left:12px;z-index:9989;border:1.5px solid #fbbf24;color:#ffffff;border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,0.28);cursor:pointer;direction:rtl;opacity:0.95;';
+    pill.onclick = window.openMgrTrackEmailModal;
+    document.body.appendChild(pill);
+    updateTrackPill();
+  }
+
+  window.addEventListener('load', mountTrackPill);
+})();
 </script>
 </body>
 </html>
