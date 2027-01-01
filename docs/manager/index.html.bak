@@ -1,0 +1,1156 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>إدارة ادريسكو | لوحة المدير والاستثناءات</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #1e3a5f;
+      --primary-dark: #0f2540;
+      --accent: #d97706;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+    }
+
+    body.dark-mode {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    body.dark-mode .static-card { background: #1e293b; border-color: #334155; color: #f8fafc; }
+    body.dark-mode .bottom-nav { background: #1e293b; border-color: #334155; }
+    body.dark-mode .bg-white { background-color: #1e293b !important; color: #f8fafc; }
+    body.dark-mode .bg-slate-50 { background-color: #0f172a !important; border-color: #334155 !important; color: #e2e8f0; }
+    body.dark-mode .bg-slate-100 { background-color: #334155 !important; color: #f1f5f9; }
+    body.dark-mode .text-slate-900, body.dark-mode .text-slate-800 { color: #f8fafc !important; }
+    body.dark-mode .text-slate-600, body.dark-mode .text-slate-500 { color: #94a3b8 !important; }
+    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background-color: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
+
+    .static-card {
+      background: var(--surface);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      contain: layout style;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      body { background: #cbd5e1; padding: 16px 0; }
+      .app-shell {
+        max-width: 580px;
+        height: calc(100dvh - 32px);
+        border-radius: 28px;
+        border: 1px solid #94a3b8;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+      }
+    }
+
+    .mobile-safe-top {
+      padding-top: max(26px, calc(env(safe-area-inset-top, 20px) + 8px));
+    }
+    @media (min-width: 640px) {
+      .mobile-safe-top { padding-top: 12px; }
+    }
+
+    #main-content {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    .bottom-nav {
+      flex-shrink: 0;
+      width: 100%;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      z-index: 40;
+      padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+    }
+
+    .nav-btn { min-height: 64px; color: #64748b; }
+    .nav-btn.active { color: var(--primary); font-weight: 800; }
+    .nav-btn.active .nav-pill { background-color: var(--primary); color: #ffffff; }
+
+    .splash-bg {
+      background-color: #0f2540;
+      background-image: linear-gradient(to bottom, rgba(15, 37, 64, 0.85), rgba(15, 23, 42, 0.96));
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Manager Lock / Splash Screen -->
+    <section id="mgr-lock-screen" class="mobile-safe-top splash-bg absolute inset-0 z-50 text-white flex flex-col items-center justify-between px-5 pb-5 sm:p-6 text-center overflow-y-auto">
+      <div class="w-full flex justify-between items-center text-[11px] text-amber-300 font-bold shrink-0">
+        <span class="bg-white/10 border border-white/15 px-3 py-1 rounded-full">بوابة الإدارة</span>
+        <span>ادريسكو • الأردن</span>
+      </div>
+
+      <div class="flex flex-col items-center space-y-3 my-auto w-full max-w-xs py-2">
+        <div class="p-1 rounded-[28px] border-2 border-amber-400/70 bg-white/10 shadow-2xl">
+          <div class="w-20 h-20 rounded-[22px] bg-white p-1.5 flex items-center justify-center overflow-hidden">
+            <img src="data:image/jpeg;base64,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" alt="شعار ادريسكو" class="w-full h-full object-contain rounded-xl" />
+          </div>
+        </div>
+        <div>
+          <h1 class="text-2xl font-extrabold text-white">إدارة ادريسكو</h1>
+          <p class="text-xs font-bold text-amber-300 mt-0.5">مراقبة المبيعات والمخزون ومنح الاستثناءات</p>
+        </div>
+
+        <div class="w-full bg-slate-950/70 border border-amber-400/25 rounded-3xl p-4 space-y-2.5 shadow-2xl">
+          <p class="text-xs font-bold text-amber-200">أدخل رمز دخول المدير (الافتراضي: 2000)</p>
+          <div id="mgr-pin-dots" class="flex items-center justify-center gap-3.5 py-1" dir="ltr">
+            <span class="w-4 h-4 rounded-full border-2 border-amber-400 bg-transparent"></span>
+            <span class="w-4 h-4 rounded-full border-2 border-amber-400 bg-transparent"></span>
+            <span class="w-4 h-4 rounded-full border-2 border-amber-400 bg-transparent"></span>
+            <span class="w-4 h-4 rounded-full border-2 border-amber-400 bg-transparent"></span>
+          </div>
+          <p id="mgr-pin-err" class="text-[11px] text-rose-300 font-bold h-4"></p>
+          <div class="grid grid-cols-3 gap-2" dir="ltr">
+            <button type="button" data-mpin="1" class="h-12 rounded-2xl bg-white/12 border border-white/15 text-white font-extrabold text-lg">1</button>
+            <button type="button" data-mpin="2" class="h-12 rounded-2xl bg-white/12 border border-white/15 text-white font-extrabold text-lg">2</button>
+            <button type="button" data-mpin="3" class="h-12 rounded-2xl bg-white/12 border border-white/15 text-white font-extrabold text-lg">3</button>
+            <button type="button" data-mpin="4" class="h-12 rounded-2xl bg-white/12 border border-white/15 text-white font-extrabold text-lg">4</button>
+            <button type="button" data-mpin="5" class="h-12 rounded-2xl bg-white/12 border border-white/15 text-white font-extrabold text-lg">5</button>
+            <button type="button" data-mpin="6" class="h-12 rounded-2xl bg-white/12 border border-white/15 text-white font-extrabold text-lg">6</button>
+            <button type="button" data-mpin="7" class="h-12 rounded-2xl bg-white/12 border border-white/15 text-white font-extrabold text-lg">7</button>
+            <button type="button" data-mpin="8" class="h-12 rounded-2xl bg-white/12 border border-white/15 text-white font-extrabold text-lg">8</button>
+            <button type="button" data-mpin="9" class="h-12 rounded-2xl bg-white/12 border border-white/15 text-white font-extrabold text-lg">9</button>
+            <button type="button" data-mpin="clear" class="h-12 rounded-2xl bg-white/10 border border-white/15 text-slate-200 font-bold text-xs">مسح</button>
+            <button type="button" data-mpin="0" class="h-12 rounded-2xl bg-white/12 border border-white/15 text-white font-extrabold text-lg">0</button>
+            <button type="button" data-mpin="del" class="h-12 rounded-2xl bg-rose-500/25 border border-rose-400/35 text-white font-bold text-base">⌫</button>
+          </div>
+          <button type="button" id="btn-mgr-unlock" class="w-full bg-amber-400 text-slate-950 font-extrabold text-sm py-3 rounded-2xl shadow-lg">دخول المدير</button>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-300/65 shrink-0">لوحة متابعة المندوبين والمخزون</p>
+    </section>
+
+    <!-- Header -->
+    <header class="mobile-safe-top sticky top-0 z-30 bg-gradient-to-l from-[#1e3a5f] to-[#0f2540] text-white px-4 pb-3 flex items-center justify-between gap-2 shadow-md border-b-2 border-amber-500/80">
+      <button type="button" id="btn-mgr-lock" class="flex items-center gap-2.5 text-right min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-white p-1 border border-amber-400/70 shrink-0">
+          <img src="data:image/jpeg;base64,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" alt="شعار ادريسكو" class="w-full h-full object-contain rounded-lg" />
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1>
+          <p id="mgr-rep-subtitle" class="text-[11px] text-amber-300 truncate">متابعة المندوب: أحمد العلي</p>
+        </div>
+      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="btn-sync-from-rep" class="bg-white/15 border border-white/20 text-white text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span>تحديث</span>
+        </button>
+        <button type="button" id="btn-new-exception-hdr" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl flex items-center gap-1">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>+ استثناء</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="p-3.5 space-y-3.5"></main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav grid grid-cols-4 px-1">
+      <button type="button" data-mtab="dashboard" class="nav-btn active flex flex-col items-center justify-center gap-0.5 py-1.5">
+        <span class="nav-pill px-3 py-1 rounded-full"><i data-lucide="layout-dashboard" class="w-5 h-5"></i></span>
+        <span class="text-[11px]">المبيعات</span>
+      </button>
+      <button type="button" data-mtab="stock" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5">
+        <span class="nav-pill px-3 py-1 rounded-full"><i data-lucide="boxes" class="w-5 h-5"></i></span>
+        <span class="text-[11px]">المخزون</span>
+      </button>
+      <button type="button" data-mtab="exceptions" class="nav-btn relative flex flex-col items-center justify-center gap-0.5 py-1.5">
+        <span class="nav-pill relative px-3 py-1 rounded-full">
+          <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          <span id="pending-exc-dot" class="hidden absolute top-0.5 right-1 w-2 h-2 rounded-full bg-rose-500"></span>
+        </span>
+        <span class="text-[11px]">الاستثناءات</span>
+      </button>
+      <button type="button" data-mtab="sync" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1.5">
+        <span class="nav-pill px-3 py-1 rounded-full"><i data-lucide="settings" class="w-5 h-5"></i></span>
+        <span class="text-[11px]">المزامنة</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-3 pb-12 sm:p-4">
+    <div id="modal-panel" class="bg-white w-full max-w-[540px] rounded-2xl max-h-[84dvh] overflow-y-auto shadow-2xl p-4 sm:p-5"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg max-w-[90%] text-center"></div>
+
+  <script>
+    const MGR_STORAGE_KEY = 'idrisco_manager_app_v1';
+    const REP_STORAGE_KEY = 'idrisco_rep_app_v2';
+
+    const DEFAULT_MGR_STATE = {
+      pinCode: '2000',
+      darkMode: false,
+      repName: 'أحمد العلي',
+      repTarget: 200,
+      maxDiscountPct: 5,
+      expenses: [],
+      companyName: 'ادريسكو للتجارة والتوزيع',
+      lastSyncAt: new Date().toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' }),
+      products: [
+        { id: 'p1', name: 'ونستون', category: 'دخان', unit: 'كروز', price: 25.80, wholesalePrice: 25.37, stock: 38 },
+        { id: 'p6', name: 'ملبورو', category: 'دخان', unit: 'كروز', price: 28.30, wholesalePrice: 27.79, stock: 24 },
+        { id: 'p13', name: 'كنت', category: 'دخان', unit: 'كروز', price: 25.80, wholesalePrice: 25.27, stock: 4 },
+        { id: 'p20', name: 'تيرا', category: 'تبغ إلكتروني', unit: 'كروز', price: 22.30, wholesalePrice: 21.96, stock: 14 },
+        { id: 'p26', name: 'ردبول', category: 'مشروبات طاقة', unit: 'كرتونة', price: 18.00, wholesalePrice: 16.50, stock: 3 },
+        { id: 'p29', name: 'نسكافيه 3in1 خمسين حبة', category: 'مشروبات ساخنة', unit: 'علبة', price: 9.50, wholesalePrice: 8.80, stock: 22 },
+        { id: 'p32', name: 'عصير زاكي', category: 'عصائر', unit: 'كرتونة', price: 4.50, wholesalePrice: 4.00, stock: 45 }
+      ],
+      invoices: [
+        {
+          id: 'm-inv-1', number: 'INV-1004', date: new Date().toISOString().slice(0, 10),
+          customerName: 'سوبرماركت البركة', customerPhone: '0795551234', paymentType: 'نقدي', discount: 1.00,
+          items: [
+            { productId: 'p1', name: 'ونستون', unit: 'كروز', qty: 5, price: 25.80 },
+            { productId: 'p26', name: 'ردبول', unit: 'كرتونة', qty: 2, price: 18.00 }
+          ]
+        },
+        {
+          id: 'm-inv-2', number: 'INV-1005', date: new Date().toISOString().slice(0, 10),
+          customerName: 'أسواق الأمل', customerPhone: '0781112233', paymentType: 'ذمم', discount: 0,
+          items: [
+            { productId: 'p20', name: 'تيرا', unit: 'كروز', qty: 6, price: 22.30 }
+          ]
+        }
+      ],
+      exceptions: [
+        {
+          id: 'exc-1',
+          date: new Date().toISOString().slice(0, 10),
+          repName: 'أحمد العلي',
+          customerName: 'سوبرماركت البركة',
+          type: 'خصم إضافي',
+          details: 'طلب خصم 3.00 د.أ على طلبية 10 كروز ونستون',
+          status: 'معلق', // 'معلق' | 'موافق عليه' | 'مرفوض'
+          managerNote: ''
+        },
+        {
+          id: 'exc-2',
+          date: new Date().toISOString().slice(0, 10),
+          repName: 'أحمد العلي',
+          customerName: 'أسواق الأمل',
+          type: 'رفع حد الذمم',
+          details: 'تمديد سقف الذمم إلى 350 د.أ لمدة 15 يوم',
+          status: 'موافق عليه',
+          managerNote: 'موافق لعميل منتظم'
+        }
+      ]
+    };
+
+    let mgrState = loadMgrState();
+    let activeTab = 'dashboard';
+    let stockSearch = '';
+    let stockCatFilter = 'الكل';
+    let excFilter = 'الكل';
+    let activeNotificationBanner = null;
+
+    function loadMgrState() {
+      let base = JSON.parse(JSON.stringify(DEFAULT_MGR_STATE));
+      try {
+        const saved = localStorage.getItem(MGR_STORAGE_KEY);
+        if (saved) base = JSON.parse(saved);
+        // Auto-sync live from Rep App if opened on the same device/origin
+        const repRaw = localStorage.getItem(REP_STORAGE_KEY);
+        if (repRaw) {
+          const rep = JSON.parse(repRaw);
+          if (rep && Array.isArray(rep.products) && rep.products.length > 0) {
+            base.repName = rep.repName || base.repName;
+            base.companyName = rep.companyName || base.companyName;
+            base.products = rep.products;
+            base.invoices = rep.invoices || [];
+            base.expenses = rep.expenses || [];
+            base.lastSyncAt = new Date().toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' });
+          }
+        }
+      } catch (e) {}
+      if (!Array.isArray(base.exceptions)) base.exceptions = [];
+      try {
+        const pendRaw = localStorage.getItem('idrisco_pending_exceptions_v1');
+        if (pendRaw) {
+          const pend = JSON.parse(pendRaw);
+          if (Array.isArray(pend)) {
+            pend.forEach(pe => {
+              if (!base.exceptions.some(e => e.id === pe.id)) base.exceptions.push(pe);
+            });
+          }
+        }
+      } catch (e) {}
+      return base;
+    }
+
+    // Firebase-ready Manager SyncService (live BroadcastChannel + localStorage today, Firebase tomorrow)
+    const MgrSyncService = {
+      channel: (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('idrisco_sync_channel') : null,
+      firebaseConfig: {
+        enabled: false, // غيّرها إلى true غداً لتفعيل المزامنة السحابية عبر Firebase
+        apiKey: "AIzaSyA4XSOwGcOSpcTN0KkxNWtyB1P8GBOtqdo",
+        authDomain: "mysupergame-bf2f1.firebaseapp.com",
+        databaseURL: "https://mysupergame-bf2f1-default-rtdb.firebaseio.com",
+        projectId: "mysupergame-bf2f1",
+        storageBucket: "mysupergame-bf2f1.firebasestorage.app",
+        messagingSenderId: "5765544366",
+        appId: "1:5765544366:web:d2bbfc91b7aa09f5eef03f"
+      },
+      pushManagerUpdate() {
+        const payload = {
+          repTarget: mgrState.repTarget,
+          maxDiscountPct: mgrState.maxDiscountPct !== undefined ? mgrState.maxDiscountPct : 5,
+          exceptions: mgrState.exceptions,
+          products: mgrState.products,
+          updatedAt: Date.now()
+        };
+        try {
+          localStorage.setItem('idrisco_manager_sync_v1', JSON.stringify(payload));
+          if (this.channel) this.channel.postMessage({ type: 'MGR_UPDATE', payload });
+        } catch (e) {}
+      }
+    };
+
+    if (MgrSyncService.channel) {
+      MgrSyncService.channel.onmessage = (ev) => {
+        if (ev && ev.data && ev.data.type === 'EXCEPTION_REQUEST' && ev.data.payload) {
+          const ex = ev.data.payload;
+          if (!mgrState.exceptions.some(x => x.id === ex.id)) {
+            mgrState.exceptions.push(ex);
+            saveMgrState();
+            notifyManagerNewException(ex);
+            render();
+          }
+        } else if (ev && ev.data && ev.data.type === 'REP_UPDATE' && ev.data.payload) {
+          const rep = ev.data.payload;
+          mgrState.repName = rep.repName || mgrState.repName;
+          mgrState.companyName = rep.companyName || mgrState.companyName;
+          if (Array.isArray(rep.products)) mgrState.products = rep.products;
+          if (Array.isArray(rep.invoices)) mgrState.invoices = rep.invoices;
+          if (Array.isArray(rep.expenses)) mgrState.expenses = rep.expenses;
+          mgrState.lastSyncAt = new Date().toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' });
+          try { localStorage.setItem(MGR_STORAGE_KEY, JSON.stringify(mgrState)); } catch (e) {}
+          showToast('وصل تحديث فوري من المندوب');
+          render();
+        }
+      };
+    }
+
+    function playManagerAlertSound() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        [880, 1174, 880].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const start = ctx.currentTime + idx * 0.11;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.12, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.1);
+        });
+      } catch (e) {}
+    }
+
+    function notifyManagerNewException(ex) {
+      playManagerAlertSound();
+      activeNotificationBanner = ex;
+      showToast(`🔔 طلب استثناء جديد: ${ex.type} (${ex.customerName})`);
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('طلب استثناء جديد - ادريسكو', {
+            body: `${ex.repName}: ${ex.type} للعميل ${ex.customerName}`
+          });
+        }
+      } catch (e) {}
+    }
+
+    function saveMgrState() {
+      try {
+        localStorage.setItem(MGR_STORAGE_KEY, JSON.stringify(mgrState));
+      } catch (e) {}
+      MgrSyncService.pushManagerUpdate();
+    }
+
+    function formatMoney(v) { return (Number(v) || 0).toFixed(2) + ' د.أ'; }
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function calcInvTotal(inv) {
+      const sub = (inv.items || []).reduce((sum, it) => sum + (Number(it.qty) * Number(it.price)), 0);
+      return Math.max(0, sub - (Number(inv.discount) || 0));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2500);
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-panel').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      document.getElementById('modal-panel').innerHTML = '';
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.mtab === tab));
+      render();
+      const mc = document.getElementById('main-content');
+      if (mc) mc.scrollTop = 0;
+    }
+
+    function render() {
+      document.body.classList.toggle('dark-mode', Boolean(mgrState.darkMode));
+      document.getElementById('mgr-rep-subtitle').textContent = `متابعة: ${mgrState.repName} • آخر تحديث ${mgrState.lastSyncAt || ''}`;
+      const pendingCount = mgrState.exceptions.filter(e => e.status === 'معلق').length;
+      document.getElementById('pending-exc-dot').classList.toggle('hidden', pendingCount === 0);
+
+      const main = document.getElementById('main-content');
+      // Check if an unhandled banner should be shown
+      if (activeTab === 'dashboard') renderDashboard(main);
+      else if (activeTab === 'stock') renderStock(main);
+      else if (activeTab === 'exceptions') renderExceptions(main);
+      else if (activeTab === 'sync') renderSync(main);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== TAB 1: DASHBOARD ====================
+    function renderDashboard(container) {
+      const activeInvs = mgrState.invoices.filter(i => i.status !== 'مرتجع');
+      const returnedInvs = mgrState.invoices.filter(i => i.status === 'مرتجع');
+      const totalSales = activeInvs.reduce((s, i) => s + calcInvTotal(i), 0);
+      const cashSales = activeInvs.filter(i => i.paymentType === 'نقدي').reduce((s, i) => s + calcInvTotal(i), 0);
+      const creditSales = activeInvs.filter(i => i.paymentType === 'ذمم').reduce((s, i) => s + Math.max(0, calcInvTotal(i) - (Number(i.paidAmount) || 0)), 0);
+      const lowStock = mgrState.products.filter(p => Number(p.stock) <= 5);
+
+      let totalProfit = 0;
+      activeInvs.forEach(inv => (inv.items || []).forEach(it => {
+        const prod = mgrState.products.find(p => p.id === it.productId);
+        if (prod && prod.wholesalePrice > 0) totalProfit += (Number(it.price) - Number(prod.wholesalePrice)) * Number(it.qty);
+      }));
+
+      const totalExpenses = (mgrState.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0);
+      const netSettlement = Math.max(0, cashSales - totalExpenses);
+
+      container.innerHTML = `
+        ${activeNotificationBanner ? `
+          <div class="bg-amber-400 text-slate-950 rounded-2xl p-3.5 shadow-lg border-2 border-amber-500 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold">🔔 طلب استثناء جديد (${escapeHtml(activeNotificationBanner.type)})</p>
+              <p class="text-[11px] font-semibold truncate">${escapeHtml(activeNotificationBanner.customerName)} — ${escapeHtml(activeNotificationBanner.details)}</p>
+            </div>
+            <button type="button" id="btn-banner-go-exc" class="bg-[#1e3a5f] text-white text-xs font-bold px-3 py-2 rounded-xl shrink-0">مراجعة</button>
+          </div>
+        ` : ''}
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="static-card p-3.5 bg-gradient-to-br from-[#1e3a5f] to-[#0f2540] text-white border-0">
+            <p class="text-[11px] text-amber-300 font-semibold">إجمالي المبيعات (${activeInvs.length} فاتورة)</p>
+            <p class="text-lg font-extrabold text-white mt-1">${formatMoney(totalSales)}</p>
+          </div>
+          <div class="static-card p-3.5">
+            <p class="text-[11px] text-slate-500">صافي الربح المقدر</p>
+            <p class="text-lg font-extrabold text-emerald-700 mt-1">${formatMoney(Math.max(0, totalProfit))}</p>
+          </div>
+          <div class="static-card p-3.5">
+            <p class="text-[11px] text-slate-500">الكاش المحصّل</p>
+            <p class="text-base font-extrabold text-teal-800 mt-0.5">${formatMoney(cashSales)}</p>
+          </div>
+          <div class="static-card p-3.5">
+            <p class="text-[11px] text-slate-500">الذمم بالخارج</p>
+            <p class="text-base font-extrabold text-amber-700 mt-0.5">${formatMoney(creditSales)}</p>
+          </div>
+        </div>
+
+        <div class="static-card p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-slate-800">هدف المندوب اليومي: <strong class="text-[#1e3a5f]">${formatMoney(mgrState.repTarget || 200)}</strong></p>
+            <p class="text-[11px] text-slate-500">الإنجاز: ${Math.min(100, Math.round((totalSales / Math.max(1, Number(mgrState.repTarget) || 200)) * 100))}%</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-mgr-set-target" class="bg-slate-100 text-slate-800 text-[11px] font-bold px-2.5 py-2 rounded-xl">تعديل</button>
+            <button type="button" id="btn-mgr-send-target" class="bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-2 rounded-xl">إرسال للمندوب</button>
+          </div>
+        </div>
+        <div class="static-card p-3.5 bg-slate-900 text-white border-0 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] text-slate-300">صافي المبلغ المطلوب تسليمه من المندوب (الكاش - المصاريف)</p>
+            <p class="text-base font-extrabold text-amber-300 mt-0.5">${formatMoney(netSettlement)}</p>
+          </div>
+          <span class="text-[11px] bg-white/10 px-2.5 py-1 rounded-lg font-bold">التسوية</span>
+        </div>
+        <div class="static-card p-3.5 flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-800">إرسال تنبيه أو تعميم فوري لشاشة المندوب</span>
+          <button type="button" id="btn-mgr-broadcast" class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-3 py-2 rounded-xl shrink-0">إرسال تنبيه</button>
+        </div>
+
+        <div class="static-card p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-extrabold text-slate-900">مصاريف المندوب المسجلة</h2>
+            <span class="text-xs font-extrabold text-rose-700">${formatMoney((mgrState.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0))}</span>
+          </div>
+          ${(!mgrState.expenses || mgrState.expenses.length === 0) ? '<p class="text-[11px] text-slate-500">لا توجد مصاريف مسجلة</p>' : mgrState.expenses.slice(-5).reverse().map(ex => `
+            <div class="flex justify-between text-[11px] bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+              <span>${escapeHtml(ex.title)} (${escapeHtml(ex.date)})</span>
+              <strong class="text-rose-700">-${formatMoney(ex.amount)}</strong>
+            </div>
+          `).join('')}
+        </div>
+
+        ${lowStock.length > 0 ? `
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="text-xs text-rose-900 font-bold">تنبيه مخزون منخفض: ${lowStock.length} أصناف قاربت على النفاد</div>
+            <button type="button" id="btn-jump-stock" class="bg-rose-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shrink-0">عرض المخزون</button>
+          </div>
+        ` : ''}
+
+        <div class="static-card p-3.5 space-y-2">
+          <h2 class="text-xs font-extrabold text-slate-900">أفضل 3 عملاء</h2>
+          ${(() => {
+            const cm = new Map();
+            activeInvs.forEach(i => { const n = (i.customerName || '').trim(); if (n) cm.set(n, (cm.get(n) || 0) + calcInvTotal(i)); });
+            const top3 = Array.from(cm.entries()).sort((a, b) => b[1] - a[1]).slice(0, 3);
+            if (top3.length === 0) return '<p class="text-[11px] text-slate-500">لا توجد بيانات بعد</p>';
+            return top3.map(([n, v], idx) => `<div class="flex justify-between text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5"><span>${idx + 1}. <strong>${escapeHtml(n)}</strong></span><strong class="text-[#1e3a5f]">${formatMoney(v)}</strong></div>`).join('');
+          })()}
+        </div>
+
+        <div class="static-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-slate-900">أحدث فواتير المندوب</h2>
+            <span class="text-xs text-slate-500">مرتجع: ${returnedInvs.length}</span>
+          </div>
+          ${mgrState.invoices.length === 0 ? `<p class="text-xs text-slate-500 text-center py-4">لا توجد فواتير مسجلة</p>` : `
+            <div class="space-y-2">
+              ${mgrState.invoices.slice().reverse().slice(0, 12).map(inv => {
+                const tot = calcInvTotal(inv);
+                const isRet = inv.status === 'مرتجع';
+                return `
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] font-extrabold text-[#1e3a5f]">${escapeHtml(inv.number)}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${isRet ? 'bg-rose-100 text-rose-700' : (inv.paymentType === 'نقدي' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800')}">${isRet ? 'مرتجع' : escapeHtml(inv.paymentType)}</span>
+                      </div>
+                      <p class="text-xs font-bold text-slate-900 mt-1 truncate">${escapeHtml(inv.customerName)}</p>
+                      <p class="text-[11px] text-slate-500">${escapeHtml(inv.date)} • ${(inv.items || []).length} أصناف</p>
+                    </div>
+                    <div class="text-left shrink-0">
+                      <p class="text-sm font-extrabold ${isRet ? 'line-through text-slate-400' : 'text-slate-900'}">${formatMoney(tot)}</p>
+                      <button type="button" data-mgr-view-inv="${inv.id}" class="text-[11px] font-bold text-teal-700 mt-1">التفاصيل</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      const bGoExc = document.getElementById('btn-banner-go-exc');
+      if (bGoExc) bGoExc.addEventListener('click', () => { activeNotificationBanner = null; setTab('exceptions'); });
+
+      const jmp = document.getElementById('btn-jump-stock');
+      if (jmp) jmp.addEventListener('click', () => setTab('stock'));
+
+      document.getElementById('btn-mgr-set-target').addEventListener('click', () => {
+        openModal(`
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">تحديد هدف المندوب اليومي (د.أ)</h3>
+            <input id="mgr-tgt-inp" type="number" inputmode="decimal" value="${Number(mgrState.repTarget) || 200}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-center" />
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="mt-cancel" class="bg-slate-100 text-slate-700 font-bold text-xs py-3 rounded-xl">إلغاء</button>
+              <button type="button" id="mt-save" class="bg-[#1e3a5f] text-white font-bold text-xs py-3 rounded-xl">حفظ الهدف</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('mt-cancel').addEventListener('click', closeModal);
+        document.getElementById('mt-save').addEventListener('click', () => {
+          mgrState.repTarget = Math.max(1, parseFloat(document.getElementById('mgr-tgt-inp').value) || 200);
+          saveMgrState();
+          closeModal();
+          showToast('تم تحديث هدف المندوب');
+          render();
+        });
+      });
+
+      document.getElementById('btn-mgr-broadcast').addEventListener('click', () => {
+        openModal(`
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">إرسال تنبيه فوري للمندوب</h3>
+            <input id="mgr-alert-inp" type="text" placeholder="مثال: ركزوا على بيع مشروبات الطاقة اليوم" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm" />
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="ma-cancel" class="bg-slate-100 text-slate-700 font-bold text-xs py-3 rounded-xl">إلغاء</button>
+              <button type="button" id="ma-send" class="bg-[#1e3a5f] text-white font-bold text-xs py-3 rounded-xl">إرسال الآن</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('ma-cancel').addEventListener('click', closeModal);
+        document.getElementById('ma-send').addEventListener('click', () => {
+          const txt = document.getElementById('mgr-alert-inp').value.trim();
+          if (!txt) return;
+          if (MgrSyncService.channel) MgrSyncService.channel.postMessage({ type: 'MGR_ALERT', text: txt });
+          closeModal();
+          showToast('تم إرسال التنبيه للمندوب');
+        });
+      });
+
+      document.getElementById('btn-mgr-send-target').addEventListener('click', () => {
+        const msg = `*توجيه إدارة ${mgrState.companyName}*\nمرحباً ${mgrState.repName}، هدف المبيعات المطلوب اليوم هو: *${formatMoney(mgrState.repTarget || 200)}*. بالتوفيق!`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      });
+
+      container.querySelectorAll('[data-mgr-view-inv]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inv = mgrState.invoices.find(i => i.id === btn.dataset.mgrViewInv);
+          if (!inv) return;
+          openModal(`
+            <div class="space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-sm font-bold text-slate-900">تفاصيل ${escapeHtml(inv.number)} - ${escapeHtml(inv.customerName)}</h3>
+                <button type="button" id="mi-close" class="p-1.5 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+              </div>
+              <div class="space-y-1.5 max-h-60 overflow-y-auto">
+                ${(inv.items || []).map(it => `
+                  <div class="flex justify-between text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                    <span class="font-bold">${escapeHtml(it.name)} (${it.qty} ${escapeHtml(it.unit)})</span>
+                    <strong>${formatMoney(Number(it.qty) * Number(it.price))}</strong>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="flex justify-between text-sm font-extrabold text-[#1e3a5f] pt-2 border-t border-slate-200">
+                <span>الصافي (${escapeHtml(inv.paymentType)}):</span>
+                <span>${formatMoney(calcInvTotal(inv))}</span>
+              </div>
+            </div>
+          `);
+          document.getElementById('mi-close').addEventListener('click', closeModal);
+        });
+      });
+    }
+
+    // ==================== TAB 2: INVENTORY ====================
+    function renderStock(container) {
+      const totalStockVal = mgrState.products.reduce((s, p) => s + (Number(p.price) * Number(p.stock)), 0);
+      const cats = ['الكل', 'نقص حرج', ...Array.from(new Set(mgrState.products.map(p => p.category).filter(Boolean)))];
+      const q = stockSearch.trim().toLowerCase();
+      const list = mgrState.products.filter(p => {
+        const mc = stockCatFilter === 'الكل' || (stockCatFilter === 'نقص حرج' ? Number(p.stock) <= 5 : p.category === stockCatFilter);
+        const mq = !q || p.name.toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q);
+        return mc && mq;
+      });
+
+      container.innerHTML = `
+        <div class="static-card p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">مراقبة المخزون الحالي</h2>
+            <p class="text-xs text-slate-500">${mgrState.products.length} صنف • القيمة: <strong class="text-teal-800">${formatMoney(totalStockVal)}</strong></p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-mgr-add-prod" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-2 rounded-xl">+ صنف</button>
+            <button type="button" id="btn-export-stock-order" class="bg-[#1e3a5f] text-white text-xs font-bold px-2.5 py-2 rounded-xl">طلب تزويد</button>
+          </div>
+        </div>
+
+        <div class="static-card p-3 space-y-2">
+          <input id="mgr-stock-search" type="text" value="${escapeHtml(stockSearch)}" placeholder="ابحث عن صنف أو قسم..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+          <div class="flex items-center gap-1.5 overflow-x-auto">
+            ${cats.map(c => `<button type="button" data-ms-cat="${escapeHtml(c)}" class="whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-bold border ${stockCatFilter === c ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-600 border-slate-200'}">${escapeHtml(c)}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          ${list.map(p => `
+            <div class="static-card p-3.5 flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">${escapeHtml(p.category || 'عام')}</span>
+                <p class="text-sm font-bold text-slate-900 mt-1">${escapeHtml(p.name)}</p>
+                <p class="text-xs text-slate-500">سعر البيع: ${formatMoney(p.price)} • الجملة: ${formatMoney(p.wholesalePrice || 0)}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-ms-price="${p.id}" class="px-2 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-[10px] font-bold">السعر</button>
+                <button type="button" data-ms-dec="${p.id}" class="w-8 h-8 rounded-lg bg-slate-100 font-bold">-</button>
+                <span class="w-9 text-center text-sm font-extrabold ${Number(p.stock) <= 5 ? 'text-rose-600' : 'text-[#1e3a5f]'}">${p.stock}</span>
+                <button type="button" data-ms-inc="${p.id}" class="w-8 h-8 rounded-lg bg-[#1e3a5f] text-white font-bold">+</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-ms-cat]').forEach(b => b.addEventListener('click', () => { stockCatFilter = b.dataset.msCat; render(); }));
+
+      document.getElementById('mgr-stock-search').addEventListener('input', e => {
+        stockSearch = e.target.value;
+        render();
+        const inp = document.getElementById('mgr-stock-search');
+        if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      });
+
+      document.getElementById('btn-mgr-add-prod').addEventListener('click', () => {
+        openModal(`
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">إضافة صنف جديد للمندوب</h3>
+            <input id="mp-new-name" type="text" placeholder="اسم المنتج *" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="mp-new-cat" type="text" value="دخان" placeholder="القسم" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm" />
+              <input id="mp-new-unit" type="text" value="كروز" placeholder="الوحدة" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <input id="mp-new-sell" type="number" step="0.05" placeholder="البيع *" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm" />
+              <input id="mp-new-wh" type="number" step="0.05" placeholder="الجملة" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm" />
+              <input id="mp-new-stk" type="number" value="30" placeholder="الكمية" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <button type="button" id="mp-new-save" class="w-full bg-[#1e3a5f] text-white font-bold text-xs py-3 rounded-xl">إضافة ومزامنة للمندوب</button>
+          </div>
+        `);
+        document.getElementById('mp-new-save').addEventListener('click', () => {
+          const name = document.getElementById('mp-new-name').value.trim();
+          const price = parseFloat(document.getElementById('mp-new-sell').value);
+          if (!name || isNaN(price)) { showToast('أدخل الاسم والسعر'); return; }
+          mgrState.products.push({
+            id: 'p-' + Date.now(), name,
+            sku: 'IDR-' + (mgrState.products.length + 1),
+            category: document.getElementById('mp-new-cat').value.trim() || 'عام',
+            unit: document.getElementById('mp-new-unit').value.trim() || 'حبة',
+            packSize: 10,
+            price,
+            wholesalePrice: parseFloat(document.getElementById('mp-new-wh').value) || 0,
+            stock: parseInt(document.getElementById('mp-new-stk').value, 10) || 0
+          });
+          saveMgrState();
+          closeModal();
+          showToast('تمت إضافة الصنف ومزامنته للمندوب');
+          render();
+        });
+      });
+
+      document.getElementById('btn-export-stock-order').addEventListener('click', () => {
+        const low = mgrState.products.filter(p => Number(p.stock) <= 10);
+        const msg = ['*أمر تزويد مخزون من الإدارة*', ...low.map(p => `- ${p.name}: المتبقي ${p.stock} ${p.unit}`)].join('\n');
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      });
+
+      container.querySelectorAll('[data-ms-price]').forEach(b => b.addEventListener('click', () => {
+        const p = mgrState.products.find(x => x.id === b.dataset.msPrice);
+        if (!p) return;
+        openModal(`
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">تعديل أسعار: ${escapeHtml(p.name)}</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="block text-xs mb-1">سعر البيع</label><input id="mp-sell" type="number" step="0.05" value="${p.price}" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm" /></div>
+              <div><label class="block text-xs mb-1">سعر الجملة</label><input id="mp-wh" type="number" step="0.05" value="${p.wholesalePrice || 0}" class="w-full bg-slate-50 border rounded-xl px-3 py-2 text-sm" /></div>
+            </div>
+            <button type="button" id="mp-save" class="w-full bg-[#1e3a5f] text-white font-bold text-xs py-3 rounded-xl">حفظ ومزامنة السعر</button>
+          </div>
+        `);
+        document.getElementById('mp-save').addEventListener('click', () => {
+          p.price = Math.max(0, parseFloat(document.getElementById('mp-sell').value) || 0);
+          p.wholesalePrice = Math.max(0, parseFloat(document.getElementById('mp-wh').value) || 0);
+          saveMgrState();
+          closeModal();
+          showToast('تم تحديث السعر ومزامنته للمندوب');
+          render();
+        });
+      }));
+
+      container.querySelectorAll('[data-ms-dec]').forEach(b => b.addEventListener('click', () => {
+        const p = mgrState.products.find(x => x.id === b.dataset.msDec);
+        if (p) { p.stock = Math.max(0, Number(p.stock) - 1); saveMgrState(); render(); }
+      }));
+      container.querySelectorAll('[data-ms-inc]').forEach(b => b.addEventListener('click', () => {
+        const p = mgrState.products.find(x => x.id === b.dataset.msInc);
+        if (p) { p.stock = Number(p.stock) + 1; saveMgrState(); render(); }
+      }));
+    }
+
+    // ==================== TAB 3: EXCEPTIONS & APPROVALS ====================
+    function renderExceptions(container) {
+      const filtered = mgrState.exceptions.slice().reverse().filter(e => excFilter === 'الكل' || e.status === excFilter);
+      container.innerHTML = `
+        <div class="static-card p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">صلاحيات واستثناءات المندوبين</h2>
+            <p class="text-xs text-slate-500">وافق على الطلبات أو أصدر استثناء جديداً</p>
+          </div>
+          <button type="button" id="btn-add-exc" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl">+ منح استثناء</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto">
+          ${['الكل', 'معلق', 'موافق عليه', 'مرفوض'].map(f => `
+            <button type="button" data-exc-f="${f}" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${excFilter === f ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]' : 'bg-white text-slate-600 border-slate-200'}">${f}</button>
+          `).join('')}
+        </div>
+
+        <div class="space-y-2.5">
+          ${filtered.length === 0 ? `<div class="static-card p-6 text-center text-xs text-slate-500">لا توجد طلبات استثناء</div>` : filtered.map(ex => {
+            const stCls = ex.status === 'موافق عليه' ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : (ex.status === 'مرفوض' ? 'bg-rose-100 text-rose-700 border-rose-200' : 'bg-amber-100 text-amber-900 border-amber-300');
+            return `
+              <div class="static-card p-4 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[11px] font-extrabold bg-slate-100 text-slate-800 px-2 py-0.5 rounded-lg">${escapeHtml(ex.type)}</span>
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg border ${stCls}">${escapeHtml(ex.status)}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-900 mt-1.5">${escapeHtml(ex.customerName)}</h3>
+                    <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(ex.details)}</p>
+                    <p class="text-[11px] text-slate-400 mt-1">المندوب: ${escapeHtml(ex.repName)} • ${escapeHtml(ex.date)}</p>
+                  </div>
+                </div>
+                ${ex.managerNote ? `<p class="text-[11px] bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700">ملاحظة الإدارة: ${escapeHtml(ex.managerNote)}</p>` : ''}
+                <div class="flex items-center gap-1.5 pt-2 border-t border-slate-100">
+                  ${ex.status === 'معلق' ? `
+                    <button type="button" data-exc-approve="${ex.id}" class="flex-1 bg-emerald-600 text-white text-xs font-bold py-2 rounded-xl">موافقة ✓</button>
+                    <button type="button" data-exc-reject="${ex.id}" class="flex-1 bg-rose-600 text-white text-xs font-bold py-2 rounded-xl">رفض ✕</button>
+                  ` : `
+                    <button type="button" data-exc-wa="${ex.id}" class="flex-1 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold py-2 rounded-xl">إرسال القرار للمندوب (واتساب)</button>
+                  `}
+                  <button type="button" data-exc-del="${ex.id}" class="bg-slate-100 text-slate-600 p-2 rounded-xl"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('btn-add-exc').addEventListener('click', openNewExceptionModal);
+      container.querySelectorAll('[data-exc-f]').forEach(b => b.addEventListener('click', () => { excFilter = b.dataset.excF; render(); }));
+      container.querySelectorAll('[data-exc-approve]').forEach(b => b.addEventListener('click', () => {
+        const ex = mgrState.exceptions.find(x => x.id === b.dataset.excApprove);
+        if (ex) { ex.status = 'موافق عليه'; ex.managerNote = ex.managerNote || 'تمت الموافقة من الإدارة'; saveMgrState(); showToast('تمت الموافقة على الاستثناء'); render(); }
+      }));
+      container.querySelectorAll('[data-exc-reject]').forEach(b => b.addEventListener('click', () => {
+        const ex = mgrState.exceptions.find(x => x.id === b.dataset.excReject);
+        if (ex) { ex.status = 'مرفوض'; ex.managerNote = ex.managerNote || 'مرفوض من الإدارة'; saveMgrState(); showToast('تم رفض الطلب'); render(); }
+      }));
+      container.querySelectorAll('[data-exc-wa]').forEach(b => b.addEventListener('click', () => {
+        const ex = mgrState.exceptions.find(x => x.id === b.dataset.excWa);
+        if (!ex) return;
+        const msg = `*قرار إدارة ادريسكو*\nالنوع: ${ex.type}\nالعميل: ${ex.customerName}\nالحالة: *${ex.status}*\nالتفاصيل: ${ex.details}\nملاحظة: ${ex.managerNote || '-'}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      }));
+      container.querySelectorAll('[data-exc-del]').forEach(b => b.addEventListener('click', () => {
+        mgrState.exceptions = mgrState.exceptions.filter(x => x.id !== b.dataset.excDel);
+        saveMgrState(); render();
+      }));
+    }
+
+    function openNewExceptionModal() {
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h3 class="text-sm font-extrabold text-slate-900">منح استثناء جديد للمندوب</h3>
+            <button type="button" id="ex-close" class="p-1.5 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">نوع الاستثناء</label>
+            <select id="ex-type" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm">
+              <option value="خصم إضافي">خصم إضافي</option>
+              <option value="سعر خاص لصنف">سعر خاص لصنف</option>
+              <option value="رفع حد الذمم">رفع حد الذمم</option>
+              <option value="موافقة مرتجع">موافقة مرتجع</option>
+              <option value="بونص مجاني">بونص مجاني</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">اسم العميل / المحل *</label>
+            <input id="ex-cust" type="text" placeholder="مثال: سوبرماركت البركة" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">تفاصيل الاستثناء *</label>
+            <input id="ex-det" type="text" placeholder="مثال: خصم 2 د.أ أو سعر 25.00 د.أ" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">ملاحظة الإدارة</label>
+            <input id="ex-note" type="text" placeholder="اختياري..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" />
+          </div>
+          <button type="button" id="ex-save" class="w-full bg-[#1e3a5f] text-white font-bold text-sm py-3 rounded-xl">اعتماد ومنح الاستثناء</button>
+        </div>
+      `);
+      document.getElementById('ex-close').addEventListener('click', closeModal);
+      document.getElementById('ex-save').addEventListener('click', () => {
+        const customerName = document.getElementById('ex-cust').value.trim();
+        const details = document.getElementById('ex-det').value.trim();
+        if (!customerName || !details) { showToast('أدخل اسم العميل والتفاصيل'); return; }
+        mgrState.exceptions.push({
+          id: 'exc-' + Date.now(),
+          date: new Date().toISOString().slice(0, 10),
+          repName: mgrState.repName,
+          customerName,
+          type: document.getElementById('ex-type').value,
+          details,
+          status: 'موافق عليه',
+          managerNote: document.getElementById('ex-note').value.trim()
+        });
+        saveMgrState();
+        closeModal();
+        showToast('تم اعتماد الاستثناء');
+        setTab('exceptions');
+      });
+    }
+
+    // ==================== TAB 4: SYNC & SETTINGS ====================
+    function renderSync(container) {
+      container.innerHTML = `
+        <div class="static-card p-4 space-y-3">
+          <h2 class="text-sm font-extrabold text-slate-900">مزامنة بيانات المندوب</h2>
+          <p class="text-xs text-slate-500">ارفع ملف النسخة الاحتياطية (<code>idrisco_backup.json</code>) الذي أرسله المندوب لعرض مبيعاته ومخزونه فوراً، أو اضغط تحديث إذا كان التطبيقان على نفس الجهاز.</p>
+          <label class="block w-full text-center bg-[#1e3a5f] text-white text-xs font-bold py-3 rounded-xl cursor-pointer">
+            <span>استيراد ملف المندوب (JSON)</span>
+            <input id="mgr-import-rep-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" id="btn-export-mgr-csv" class="bg-emerald-600 text-white text-[11px] font-bold py-2.5 rounded-xl">مبيعات CSV</button>
+            <button type="button" id="btn-print-mgr" class="bg-amber-400 text-slate-950 text-[11px] font-bold py-2.5 rounded-xl">طباعة التقرير</button>
+            <button type="button" id="btn-export-mgr-json" class="bg-slate-100 border border-slate-300 text-slate-800 text-[11px] font-bold py-2.5 rounded-xl">تصدير JSON</button>
+          </div>
+        </div>
+
+        <div class="static-card p-4 space-y-3">
+          <h2 class="text-sm font-extrabold text-slate-900">إعدادات المدير والمظهر</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btn-mgr-dark" class="bg-slate-800 text-white text-xs font-bold py-2.5 rounded-xl">${mgrState.darkMode ? 'الوضع الفاتح' : 'الوضع الليلي'}</button>
+            <button type="button" id="btn-mgr-pin-change" class="bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold py-2.5 rounded-xl">تغيير رمز المدير</button>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-slate-800">سقف الخصم المسموح للمندوب</p>
+              <p class="text-[11px] text-slate-500">أقصى خصم بدون استثناء: <strong class="text-[#1e3a5f]">${mgrState.maxDiscountPct !== undefined ? mgrState.maxDiscountPct : 5}%</strong></p>
+            </div>
+            <button type="button" id="btn-set-max-disc" class="bg-[#1e3a5f] text-white text-xs font-bold px-3 py-1.5 rounded-lg">تعديل</button>
+          </div>
+          <button type="button" id="btn-enable-notif" class="w-full bg-teal-50 text-teal-900 border border-teal-200 text-xs font-bold py-2.5 rounded-xl">تفعيل إشعارات الجهاز والصوت للاستثناءات</button>
+        </div>
+      `;
+
+      document.getElementById('mgr-import-rep-json').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const d = JSON.parse(r.result);
+            if (!Array.isArray(d.products) || !Array.isArray(d.invoices)) { showToast('ملف غير صالح'); return; }
+            mgrState.repName = d.repName || mgrState.repName;
+            mgrState.companyName = d.companyName || mgrState.companyName;
+            mgrState.products = d.products;
+            mgrState.invoices = d.invoices;
+            mgrState.lastSyncAt = new Date().toLocaleTimeString('ar-JO', { hour: '2-digit', minute: '2-digit' });
+            saveMgrState();
+            showToast('تم تحديث مبيعات ومخزون المندوب بنجاح');
+            setTab('dashboard');
+          } catch (err) { showToast('تعذر قراءة الملف'); }
+        };
+        r.readAsText(file);
+      });
+
+      document.getElementById('btn-print-mgr').addEventListener('click', () => { setTab('dashboard'); setTimeout(() => window.print(), 150); });
+
+      document.getElementById('btn-export-mgr-csv').addEventListener('click', () => {
+        const rows = [['رقم الفاتورة', 'التاريخ', 'العميل', 'الدفع', 'الصافي', 'الحالة']];
+        mgrState.invoices.forEach(i => rows.push([i.number, i.date, i.customerName, i.paymentType, calcInvTotal(i).toFixed(2), i.status || 'مكتملة']));
+        const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = u; a.download = 'idrisco_manager_sales.csv';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(u);
+        showToast('تم تصدير تقرير المبيعات CSV');
+      });
+
+      document.getElementById('btn-export-mgr-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(mgrState, null, 2)], { type: 'application/json' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = u; a.download = 'idrisco_manager_report.json';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(u);
+      });
+
+      document.getElementById('btn-enable-notif').addEventListener('click', async () => {
+        playManagerAlertSound();
+        if ('Notification' in window) {
+          const perm = await Notification.requestPermission();
+          showToast(perm === 'granted' ? 'تم تفعيل إشعارات الجهاز بنجاح' : 'تم تفعيل صوت التنبيه داخل التطبيق');
+        } else {
+          showToast('تم تفعيل صوت التنبيه داخل التطبيق');
+        }
+      });
+
+      document.getElementById('btn-set-max-disc').addEventListener('click', () => {
+        openModal(`
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">سقف الخصم المسموح للمندوب (%)</h3>
+            <input id="mdisc-inp" type="number" inputmode="decimal" min="0" max="100" value="${mgrState.maxDiscountPct !== undefined ? mgrState.maxDiscountPct : 5}" class="w-full bg-slate-50 border rounded-xl px-3 py-2.5 text-sm font-bold text-center" />
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="md-cancel" class="bg-slate-100 text-slate-700 font-bold text-xs py-3 rounded-xl">إلغاء</button>
+              <button type="button" id="md-save" class="bg-[#1e3a5f] text-white font-bold text-xs py-3 rounded-xl">حفظ ومزامنة</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('md-cancel').addEventListener('click', closeModal);
+        document.getElementById('md-save').addEventListener('click', () => {
+          mgrState.maxDiscountPct = Math.min(100, Math.max(0, parseFloat(document.getElementById('mdisc-inp').value) || 0));
+          saveMgrState();
+          closeModal();
+          showToast('تم تحديث سقف الخصم ومزامنته للمندوب');
+          render();
+        });
+      });
+
+      document.getElementById('btn-mgr-dark').addEventListener('click', () => {
+        mgrState.darkMode = !mgrState.darkMode;
+        saveMgrState();
+        render();
+      });
+
+      document.getElementById('btn-mgr-pin-change').addEventListener('click', () => {
+        openModal(`
+          <div class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">تغيير رمز دخول المدير (4 أرقام)</h3>
+            <input id="new-mpin-inp" type="number" inputmode="numeric" value="${escapeHtml(mgrState.pinCode || '2000')}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-center font-bold" />
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="mp-cancel" class="bg-slate-100 text-slate-700 font-bold text-xs py-3 rounded-xl">إلغاء</button>
+              <button type="button" id="mp-save" class="bg-[#1e3a5f] text-white font-bold text-xs py-3 rounded-xl">حفظ</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('mp-cancel').addEventListener('click', closeModal);
+        document.getElementById('mp-save').addEventListener('click', () => {
+          const clean = document.getElementById('new-mpin-inp').value.replace(/\D/g, '').slice(0, 4);
+          if (clean.length < 4) { showToast('أدخل 4 أرقام'); return; }
+          mgrState.pinCode = clean;
+          saveMgrState();
+          closeModal();
+          showToast('تم تحديث رمز المدير');
+        });
+      });
+    }
+
+    // PIN Lock Logic
+    let enteredPin = '';
+    function refreshPinDots() {
+      document.querySelectorAll('#mgr-pin-dots span').forEach((d, idx) => {
+        d.classList.toggle('bg-amber-400', idx < enteredPin.length);
+        d.classList.toggle('bg-transparent', idx >= enteredPin.length);
+      });
+    }
+    function tryUnlock() {
+      const expected = String(mgrState.pinCode || '2000');
+      const err = document.getElementById('mgr-pin-err');
+      if (enteredPin === expected) {
+        enteredPin = ''; refreshPinDots();
+        err.textContent = '';
+        document.getElementById('mgr-lock-screen').classList.add('hidden');
+      } else {
+        err.textContent = 'رمز الدخول غير صحيح';
+        enteredPin = ''; refreshPinDots();
+      }
+    }
+    document.querySelectorAll('[data-mpin]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.mpin;
+        document.getElementById('mgr-pin-err').textContent = '';
+        if (k === 'clear') enteredPin = '';
+        else if (k === 'del') enteredPin = enteredPin.slice(0, -1);
+        else if (enteredPin.length < 4) enteredPin += k;
+        refreshPinDots();
+        if (enteredPin.length === 4) setTimeout(tryUnlock, 60);
+      });
+    });
+
+    document.getElementById('btn-mgr-unlock').addEventListener('click', tryUnlock);
+    document.getElementById('btn-mgr-lock').addEventListener('click', () => {
+      enteredPin = ''; refreshPinDots();
+      document.getElementById('mgr-lock-screen').classList.remove('hidden');
+    });
+    document.getElementById('btn-sync-from-rep').addEventListener('click', () => {
+      mgrState = loadMgrState();
+      showToast('تم تحديث البيانات');
+      render();
+    });
+    document.getElementById('btn-new-exception-hdr').addEventListener('click', openNewExceptionModal);
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.mtab)));
+    document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === 'idrisco_pending_exceptions_v1' && ev.newValue) {
+        try {
+          const pend = JSON.parse(ev.newValue);
+          if (Array.isArray(pend)) {
+            let added = null;
+            pend.forEach(pe => {
+              if (!mgrState.exceptions.some(e => e.id === pe.id)) { mgrState.exceptions.push(pe); added = pe; }
+            });
+            if (added) { saveMgrState(); notifyManagerNewException(added); render(); }
+          }
+        } catch (e) {}
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', render);
+  </script>
+</body>
+</html>
