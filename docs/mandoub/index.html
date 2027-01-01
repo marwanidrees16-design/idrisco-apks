@@ -488,7 +488,7 @@
     }
 
   
-    /* === IDRISCO 2027 v137 UNIFIED DESIGN & PERFORMANCE === */
+    /* === IDRISCO 2027 v140 UNIFIED DESIGN & PERFORMANCE === */
     button { transition: transform 0.12s ease, opacity 0.12s ease; }
     .overflow-y-auto > div { contain: layout style; }
 
@@ -557,10 +557,10 @@
     }
   </style>
 
-<style id='ota-v137-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
+<style id='ota-v140-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
 
-<style id="idrisco-redesign-v137">
-/* ===== EDRISCO 2027 Executive Redesign (v137) — Zero Features Removed ===== */
+<style id="idrisco-redesign-v140">
+/* ===== EDRISCO 2027 Executive Redesign (v140) — Zero Features Removed ===== */
 :root {
   --idr-deep: #022c1e;
   --idr-emerald: #064e3b;
@@ -692,8 +692,8 @@ tbody tr:nth-child(even) {
 </style>
 
 
-<style id="idrisco-polish-v137">
-/* ===== EDRISCO v137 Visual Polish + Upgraded Login Modal ===== */
+<style id="idrisco-polish-v140">
+/* ===== EDRISCO v140 Visual Polish + Upgraded Login Modal ===== */
 #idrisco-auth-modal > div {
   border-radius: 26px !important;
   border: 2px solid #fbbf24 !important;
@@ -739,7 +739,7 @@ tbody tr:nth-child(even) {
 </style>
 
 
-<style id="idrisco-topbar-v137">
+<style id="idrisco-topbar-v140">
 #idrisco-top-account-bar {
   display: flex;
   align-items: center;
@@ -792,7 +792,7 @@ tbody tr:nth-child(even) {
 }
 </style>
 
-<script id="idrisco-iso-helper-v137">
+<script id="idrisco-iso-helper-v140">
 window.getMgrTrackedRepEmail = window.getMgrTrackedRepEmail || function() {
   try { return String(localStorage.getItem('idrisco_mgr_tracked_rep_email_v1') || '').trim().toLowerCase(); } catch (e) { return ''; }
 };
@@ -835,7 +835,7 @@ window.idriscoMountTopAccountBar = function() {
 </script>
 
 
-<style id="idrisco-rep-lock-emerald-v137">
+<style id="idrisco-rep-lock-emerald-v140">
 /* Match Manager's Luxury Emerald & Gold Lock Screen */
 #splash-screen {
   background:
@@ -927,11 +927,11 @@ window.idriscoMountTopAccountBar = function() {
 
 </head>
 <body>
-<!-- EDRISCO v137 Luxury Cinematic Splash Screen (60fps eased 0% -> 100%, ~3.2s) -->
-<style id="idrisco-splash-v137-css">
+<!-- EDRISCO v140 Luxury Cinematic Splash Screen (60fps eased 0% -> 100%, ~3.2s) -->
+<style id="idrisco-splash-v140-css">
   @keyframes idrHaloSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes idrPulseGlow { 0%,100% { opacity: .55; transform: scale(.96); } 50% { opacity: .95; transform: scale(1.04); } }
-  #idrisco-splash-v137 {
+  #idrisco-splash-v140 {
     position: fixed; inset: 0; z-index: 999999;
     background:
       radial-gradient(circle at 50% 34%, rgba(16,185,129,0.42) 0%, rgba(6,78,59,0.92) 42%, #021c14 100%);
@@ -940,18 +940,18 @@ window.idriscoMountTopAccountBar = function() {
     transition: opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1);
     overflow: hidden;
   }
-  #idrisco-splash-v137 .idr-ambient {
+  #idrisco-splash-v140 .idr-ambient {
     position: absolute; width: 320px; height: 320px; border-radius: 999px;
     background: radial-gradient(circle, rgba(251,191,36,0.28) 0%, rgba(16,185,129,0.12) 45%, transparent 70%);
     pointer-events: none; animation: idrPulseGlow 2.4s ease-in-out infinite;
   }
-  #idrisco-splash-v137 .idr-halo {
+  #idrisco-splash-v140 .idr-halo {
     position: absolute; inset: -14px; border-radius: 999px;
     border: 2px dashed rgba(254,240,138,0.48);
     box-shadow: 0 0 24px rgba(251,191,36,0.16), inset 0 0 18px rgba(16,185,129,0.22);
     animation: idrHaloSpin 16s linear infinite;
   }
-  #idrisco-splash-v137 .idr-halo-inner {
+  #idrisco-splash-v140 .idr-halo-inner {
     position: absolute; inset: 14px; border-radius: 999px;
     border: 1px solid rgba(52,211,153,0.38);
     animation: idrPulseGlow 2.6s ease-in-out infinite;
@@ -961,22 +961,22 @@ window.idriscoMountTopAccountBar = function() {
     0% { background-position: 0% 50%; }
     100% { background-position: 200% 50%; }
   }
-  #idrisco-splash-v137 h2 {
+  #idrisco-splash-v140 h2 {
     background-size: 200% auto !important;
     animation: idrGoldShimmer 3.2s linear infinite;
     filter: drop-shadow(0 2px 10px rgba(251,191,36,0.28));
   }
-  #idrisco-splash-v137 #idr130-ring {
+  #idrisco-splash-v140 #idr130-ring {
     filter: drop-shadow(0 0 8px rgba(251,191,36,0.58));
   }
 </style>
-<div id="idrisco-splash-v137">
+<div id="idrisco-splash-v140">
   <div class="idr-ambient"></div>
 
   <!-- Top Mini Brand Badge -->
   <div style="position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(2,44,30,0.72);border:1px solid rgba(251,191,36,0.48);border-radius:999px;padding:5px 14px;margin-bottom:26px;font-size:11px;font-weight:800;color:#fde68a;box-shadow:0 6px 20px rgba(0,0,0,0.3);">
     <span style="width:7px;height:7px;border-radius:999px;background:#34d399;box-shadow:0 0 8px #34d399;"></span>
-    <span>الأردن • الإصدار v137</span>
+    <span>الأردن • الإصدار v140</span>
   </div>
 
   <!-- Dual-Ring Progress Circle with Official Idrisco Logo Inside -->
@@ -1021,7 +1021,7 @@ window.idriscoMountTopAccountBar = function() {
 </div>
 <script>
 (function() {
-  const splash = document.getElementById('idrisco-splash-v137');
+  const splash = document.getElementById('idrisco-splash-v140');
   const ring = document.getElementById('idr130-ring');
   const pctEl = document.getElementById('idr130-pct');
   const barEl = document.getElementById('idr130-bar');
@@ -1150,7 +1150,7 @@ window.idriscoMountTopAccountBar = function() {
 
         <div id="pin-lock-box" style="background:rgba(7,22,24,0.86);border:1px solid rgba(255,255,255,0.16);box-shadow:0 24px 60px rgba(0,0,0,0.5);" class="w-full max-w-sm rounded-[32px] p-5 space-y-4">
           <div class="space-y-0.5">
-            <p class="text-base font-extrabold text-white">تسجيل دخول المندوب <span style="background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);" class="text-[10px] font-extrabold text-amber-300 px-2 py-0.5 rounded-full mr-1">v137</span></p>
+            <p class="text-base font-extrabold text-white">تسجيل دخول المندوب <span style="background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);" class="text-[10px] font-extrabold text-amber-300 px-2 py-0.5 rounded-full mr-1">v140</span></p>
             <p class="text-xs text-emerald-200/90">أدخل رمز المرور المكون من 4 أرقام</p>
           </div>
           <div class="flex items-center justify-center gap-3">
@@ -1209,7 +1209,7 @@ window.idriscoMountTopAccountBar = function() {
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">EDRISCO PRO 2027</h1><span class="text-[9px] font-bold bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 px-1.5 py-0.5 rounded-md shrink-0">v137</span>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">EDRISCO PRO 2027</h1><span class="text-[9px] font-bold bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 px-1.5 py-0.5 rounded-md shrink-0">v140</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="متصل بالمزامنة"></span>
           </div>
           <p id="header-rep-name" class="text-[11px] sm:text-xs text-amber-200/95 leading-tight truncate">المندوب: محمد الخليلي</p>
@@ -2471,7 +2471,7 @@ window.idriscoMountTopAccountBar = function() {
         let productsUpdated = false;
         let notice = '';
         if (root.products && Array.isArray(root.products.list) && root.products.by !== this.clientId && root.products.list.length > 0) {
-          const remProdTs = String(root.products.updatedAt || '');
+          const remProdTs = String(root.products.updatedAt || root.products.ts || '');
           const locProdTs = String(localStorage.getItem('idrisco_rep_last_prod_ts') || '');
           // v119: Use !== (not >) so clock skew between PC/Manager and Rep phone never blocks Manager updates!
           if (remProdTs && remProdTs !== locProdTs && String(root.products.by || '').startsWith('mgr-')) {
@@ -2595,10 +2595,13 @@ window.idriscoMountTopAccountBar = function() {
             if (matchedRep) state.repId = matchedRep.id;
             const myMap = state.repStocks[repKey];
             const mapJson = JSON.stringify(myMap);
-            const remRsTs = String((root.rep_stocks && root.rep_stocks.updatedAt) || '');
+            const remRsTs = String((root.rep_stocks && (root.rep_stocks.updatedAt || root.rep_stocks.ts)) || '');
             const locRsTs = String(localStorage.getItem('idrisco_rep_last_stock_ts') || '');
-            // v119: Use !== (not >) so clock skew never blocks Manager load transfers; stays locked on restart when unchanged
-            if (remRsTs && (remRsTs !== locRsTs || productsUpdated) && state._lastAppliedRepStockJson !== mapJson) {
+            const _prodNum = Number((root.products && (root.products.updatedAt || root.products.ts)) || 0);
+            const _rsNum = Number(remRsTs || 0);
+            // v140: Stop overwrite war! Only apply rep_stocks if it is NEWER than products update (or products did not just update)
+            const _rsIsNewer = !productsUpdated || (_rsNum > _prodNum);
+            if (remRsTs && _rsIsNewer && remRsTs !== locRsTs && state._lastAppliedRepStockJson !== mapJson) {
               state._lastAppliedRepStockJson = mapJson;
               state.products.forEach(p => {
                 if (myMap[p.id] !== undefined) p.stock = Math.max(0, Number(myMap[p.id] || 0));
@@ -4743,7 +4746,7 @@ window.idriscoMountTopAccountBar = function() {
         inv.returnedAt = new Date().toISOString().slice(0, 10);
         inv.items.forEach(item => {
           const prod = state.products.find(p => p.id === item.productId);
-          if (prod) prod.stock = Number(prod.stock) + Number(item.qty) + (Number(item.bonusQty) || 0);
+          if (prod) prod.stock = Math.round(((Number(prod.stock) || 0) + (Number(item.qty) || 0) + (Number(item.bonusQty) || 0)) * 100) / 100;
         });
         saveState();
         closeModal();
@@ -5857,7 +5860,7 @@ window.idriscoMountTopAccountBar = function() {
           // Restore previous stock before deducting updated items
           targetInv.items.forEach(oldIt => {
             const p = state.products.find(x => x.id === oldIt.productId);
-            if (p) p.stock = Number(p.stock) + Number(oldIt.qty) + (Number(oldIt.bonusQty) || 0);
+            if (p) p.stock = Math.round(((Number(p.stock) || 0) + (Number(oldIt.qty) || 0) + (Number(oldIt.bonusQty) || 0)) * 100) / 100;
           });
           targetInv.customerName = cName;
           targetInv.customerPhone = draftInvoice.customerPhone.trim();
@@ -5873,7 +5876,7 @@ window.idriscoMountTopAccountBar = function() {
       draftInvoice.items.forEach(item => {
         const prod = state.products.find(p => p.id === item.productId);
         if (prod) {
-          prod.stock = Math.max(0, Number(prod.stock) - Number(item.qty) - (Number(item.bonusQty) || 0));
+          prod.stock = Math.max(0, Math.round(((Number(prod.stock) || 0) - (Number(item.qty) || 0) - (Number(item.bonusQty) || 0)) * 100) / 100);
         }
       });
 
@@ -9443,7 +9446,7 @@ window.idriscoMountTopAccountBar = function() {
               <h2 class="text-base font-extrabold truncate">${escapeHtml(state.repName || 'المندوب')}</h2>
               <p class="text-xs text-emerald-200 truncate">${escapeHtml(state.companyName || 'ادريسكو للتجارة والتوزيع')} • ${escapeHtml(state.repPhone || '')}</p>
             </div>
-            <span class="text-[10px] font-bold bg-emerald-400/20 px-2 py-1 rounded-lg">v137</span>
+            <span class="text-[10px] font-bold bg-emerald-400/20 px-2 py-1 rounded-lg">v140</span>
           </div>
 
           ${(state.reps && state.reps.length > 0) ? `
@@ -10269,9 +10272,9 @@ window.idriscoMountTopAccountBar = function() {
 
 
 <script>
-/* ===== EDRISCO v137 Firebase Auth Module (rep) ===== */
+/* ===== EDRISCO v140 Firebase Auth Module (rep) ===== */
 window.IdriscoAuth = (function() {
-  const STORE_KEY = 'idrisco_auth_session_v137_rep';
+  const STORE_KEY = 'idrisco_auth_session_v140_rep';
   const ADMIN_EMAIL = 'admin@idrisco.app';
   const ROLE = 'rep';
 
@@ -10573,7 +10576,7 @@ window.IdriscoAuth = (function() {
 </script>
 
 <script>
-/* ===== EDRISCO v137: Single-Device Lock + Per-Rep Email Notification Filter ===== */
+/* ===== EDRISCO v140: Single-Device Lock + Per-Rep Email Notification Filter ===== */
 window.IdriscoDeviceLock = (function() {
   const DEV_KEY = 'idrisco_device_id_v1';
   const BASE = 'https://mysupergame-bf2f1-default-rtdb.firebaseio.com/idrisco_sync/active_sessions';
@@ -10660,14 +10663,14 @@ window.IdriscoDeviceLock = (function() {
 
   // Wrap signIn once to claim single-device session automatically on login
   function hookSignIn() {
-    if (!window.IdriscoAuth || window.IdriscoAuth._v137Hooked) return;
+    if (!window.IdriscoAuth || window.IdriscoAuth._v140Hooked) return;
     const orig = window.IdriscoAuth.signIn;
     window.IdriscoAuth.signIn = async function(email, pass) {
       const s = await orig.call(window.IdriscoAuth, email, pass);
       await claimSession(s && s.email ? s.email : email);
       return s;
     };
-    window.IdriscoAuth._v137Hooked = true;
+    window.IdriscoAuth._v140Hooked = true;
   }
 
   window.addEventListener('load', () => {
