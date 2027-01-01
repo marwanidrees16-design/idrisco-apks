@@ -168,7 +168,7 @@
       contain-intrinsic-size: 130px;
     }
   
-    /* === IDRISCO 2027 v126 UNIFIED DESIGN & PERFORMANCE === */
+    /* === IDRISCO 2027 v129 UNIFIED DESIGN & PERFORMANCE === */
     :root {
       --idr-emerald-950: #022c22;
       --idr-emerald-800: #065f46;
@@ -254,11 +254,261 @@
     }
   </style>
 
-<style id='ota-v126-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
+<style id='ota-v129-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
+
+<style id="idrisco-redesign-v129">
+/* ===== EDRISCO 2027 Executive Redesign (v129) — Zero Features Removed ===== */
+:root {
+  --idr-deep: #022c1e;
+  --idr-emerald: #064e3b;
+  --idr-brand: #047857;
+  --idr-accent: #10b981;
+  --idr-gold: #f59e0b;
+  --idr-gold-lt: #fbbf24;
+  --idr-bg: #eef5f2;
+  --idr-surface: #ffffff;
+  --idr-border: rgba(6, 78, 59, 0.11);
+  --idr-shadow: 0 8px 24px -6px rgba(2, 44, 30, 0.10), 0 2px 6px rgba(2, 44, 30, 0.04);
+  --idr-shadow-lg: 0 16px 36px -10px rgba(2, 44, 30, 0.22);
+}
+
+html, body {
+  background: radial-gradient(circle at 12% 0%, rgba(16,185,129,0.09), transparent 40%),
+              radial-gradient(circle at 92% 100%, rgba(245,158,11,0.07), transparent 40%),
+              var(--idr-bg) !important;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Executive Header */
+header.sticky {
+  background: linear-gradient(110deg, #022c1e 0%, #064e3b 52%, #047857 100%) !important;
+  border-bottom: 2px solid var(--idr-gold) !important;
+  box-shadow: 0 8px 24px rgba(2, 44, 30, 0.24) !important;
+}
+
+/* Elevated White & Static Cards */
+.static-card,
+main > div.bg-white,
+.app-shell section > div.bg-white {
+  border-color: var(--idr-border) !important;
+  box-shadow: var(--idr-shadow) !important;
+  border-radius: 18px !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.static-card:active {
+  transform: scale(0.985);
+}
+
+/* KPI / Stat Gradient Cards Polish */
+div[class*="from-emerald-600"],
+div[class*="from-blue-600"],
+div[class*="from-purple-600"],
+div[class*="from-amber-500"],
+div[class*="from-rose-600"],
+div[class*="from-indigo-600"],
+div[class*="from-teal-600"] {
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 10px 24px -6px rgba(2, 44, 30, 0.26) !important;
+  border-radius: 20px !important;
+}
+
+/* Executive Bottom Navigation */
+nav.fixed,
+.fixed.bottom-0 {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-top: 1.5px solid rgba(6, 78, 59, 0.12) !important;
+  box-shadow: 0 -8px 28px rgba(2, 44, 30, 0.10) !important;
+}
+
+/* Smooth Tactile Buttons */
+button {
+  transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Clean Inputs & Selects */
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+select,
+textarea {
+  border-radius: 12px !important;
+  border-color: rgba(6, 78, 59, 0.20) !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #059669 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
+  outline: none !important;
+}
+
+/* Cleaner Tables */
+table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+thead th {
+  background: #ecfdf5 !important;
+  color: #064e3b !important;
+  font-weight: 800 !important;
+  border-bottom: 1.5px solid rgba(6, 78, 59, 0.16) !important;
+}
+tbody tr:nth-child(even) {
+  background: rgba(236, 253, 245, 0.42);
+}
+
+/* Refined Floating Account & Tracker Pills */
+#idrisco-auth-pill,
+#mgr-track-email-pill {
+  box-shadow: 0 6px 18px rgba(2, 44, 30, 0.34) !important;
+  letter-spacing: 0.1px;
+}
+
+/* Desktop Centering & Spaciousness */
+@media (min-width: 900px) {
+  main {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+
+/* Slim Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(6, 78, 59, 0.25); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(6, 78, 59, 0.42); }
+</style>
+
+
+<style id="idrisco-polish-v129">
+/* ===== EDRISCO v129 Visual Polish + Upgraded Login Modal ===== */
+#idrisco-auth-modal > div {
+  border-radius: 26px !important;
+  border: 2px solid #fbbf24 !important;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), 0 0 36px rgba(251, 191, 36, 0.22) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%) !important;
+  padding: 22px 20px !important;
+}
+#idrisco-auth-modal h3 {
+  font-size: 17px !important;
+  letter-spacing: -0.2px;
+}
+#idrisco-auth-modal input {
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(6, 78, 59, 0.25) !important;
+  background: #ffffff !important;
+  padding: 12px 14px !important;
+}
+#idrisco-auth-modal input:focus {
+  border-color: #059669 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22) !important;
+}
+#ia-submit {
+  background: linear-gradient(135deg, #047857 0%, #065f46 60%, #022c1e 100%) !important;
+  border: 1.5px solid #fbbf24 !important;
+  border-radius: 999px !important;
+  padding: 13px !important;
+  font-size: 14px !important;
+  box-shadow: 0 10px 24px rgba(4, 120, 87, 0.35) !important;
+}
+.rounded-full.font-extrabold,
+.rounded-full.font-bold {
+  letter-spacing: 0.1px;
+}
+#mgr-track-email-modal > div {
+  border-radius: 24px !important;
+  border: 2px solid #10b981 !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%) !important;
+}
+/* Crisp subtle highlight on active KPI cards */
+.static-card:hover {
+  border-color: rgba(16, 185, 129, 0.38) !important;
+}
+</style>
+
 </head>
 <body>
+<!-- EDRISCO v129 Executive Circular Progress Splash Screen (0% -> 100%) -->
+<div id="idrisco-splash-v129" style="position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 38%, rgba(16,185,129,0.34) 0%, rgba(6,78,59,0.92) 45%, #022016 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;direction:rtl;font-family:inherit;transition:opacity 0.4s ease, transform 0.4s ease;color:#fff;text-align:center;padding:24px;">
+  <div style="position:relative;width:152px;height:152px;display:flex;align-items:center;justify-content:center;">
+    <svg viewBox="0 0 140 140" width="152" height="152" style="transform:rotate(-90deg);filter:drop-shadow(0 0 16px rgba(251,191,36,0.45));">
+      <defs>
+        <linearGradient id="idr-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fef08a"/>
+          <stop offset="50%" stop-color="#fbbf24"/>
+          <stop offset="100%" stop-color="#10b981"/>
+        </linearGradient>
+      </defs>
+      <circle cx="70" cy="70" r="60" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="9"/>
+      <circle id="idr-splash-ring" cx="70" cy="70" r="60" fill="none" stroke="url(#idr-ring-grad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="376.99" stroke-dashoffset="376.99" style="transition:stroke-dashoffset 0.08s linear;"/>
+    </svg>
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <span id="idr-splash-pct" style="font-size:32px;font-weight:900;color:#fef08a;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(251,191,36,0.5);">0%</span>
+      <span style="font-size:10px;font-weight:800;color:#a7f3d0;letter-spacing:0.6px;margin-top:2px;">v129</span>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px;align-items:center;">
+    <h2 style="margin:0;font-size:24px;font-weight:900;background:linear-gradient(180deg,#fef9c3,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">إدارة إدريسكو</h2>
+    <p id="idr-splash-status" style="margin:0;font-size:12.5px;font-weight:700;color:#d1fae5;">جاري تهيئة النظام...</p>
+  </div>
+</div>
+<script>
+(function() {
+  const splash = document.getElementById('idrisco-splash-v129');
+  const ring = document.getElementById('idr-splash-ring');
+  const pctEl = document.getElementById('idr-splash-pct');
+  const stEl = document.getElementById('idr-splash-status');
+  if (!splash || !ring || !pctEl) return;
+  const CIRC = 376.99;
+  let pct = 0;
+  let closed = false;
+  const steps = [
+    [25, 'جاري تهيئة النظام...'],
+    [55, 'التحقق من الأمان والجلسة...'],
+    [85, 'مزامنة البيانات...'],
+    [100, 'جاهز ✓']
+  ];
+  function setPct(v) {
+    pct = Math.max(0, Math.min(100, Math.round(v)));
+    ring.style.strokeDashoffset = String(CIRC * (1 - pct / 100));
+    pctEl.textContent = pct + '%';
+    if (stEl) {
+      for (const [lim, txt] of steps) {
+        if (pct <= lim) { stEl.textContent = txt; break; }
+      }
+    }
+  }
+  function finish() {
+    if (closed) return;
+    closed = true;
+    setPct(100);
+    setTimeout(() => {
+      splash.style.opacity = '0';
+      splash.style.transform = 'scale(1.03)';
+      setTimeout(() => { try { splash.remove(); } catch (e) {} }, 420);
+    }, 180);
+  }
+  const iv = setInterval(() => {
+    if (pct >= 100) { clearInterval(iv); finish(); return; }
+    const step = pct < 60 ? 7 : (pct < 90 ? 5 : 4);
+    setPct(pct + step);
+  }, 45);
+  // Hard safety cap so splash never hangs even on slow phones/offline
+  setTimeout(() => { clearInterval(iv); finish(); }, 2400);
+})();
+</script>
+
   <div class="app-shell">
-    <!-- Manager Lock / Splash Screen (v126 Emerald & Gold Executive Design) -->
+    <!-- Manager Lock / Splash Screen (v129 Emerald & Gold Executive Design) -->
     <section id="mgr-lock-screen" style="position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 20% 20%, rgba(16,185,129,0.42), transparent 48%),radial-gradient(circle at 82% 78%, rgba(251,191,36,0.22), transparent 46%),linear-gradient(155deg,#022c1e 0%,#064e3b 45%,#022217 100%);" class="mobile-safe-top mobile-safe-bottom text-white flex flex-col justify-between px-4 py-4 sm:px-8 sm:py-6 overflow-y-auto relative">
       <!-- Decorative Gold Curves & Soft Ambient Glow -->
       <svg aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.9;">
@@ -284,7 +534,7 @@
         </button>
         <div style="background:rgba(4,47,36,0.85);border:1.5px solid rgba(251,191,36,0.7);box-shadow:0 4px 16px rgba(0,0,0,0.35);" class="flex items-center gap-2 text-[11px] sm:text-xs font-extrabold text-amber-200 px-3.5 py-1.5 rounded-full">
           <span style="width:20px;height:20px;border-radius:999px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#022c1e;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;">↻</span>
-          <span>بوابة الإدارة v126</span>
+          <span>بوابة الإدارة v129</span>
         </div>
       </div>
 
@@ -391,7 +641,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v126</span>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v129</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="متصل بالمزامنة"></span>
           </div>
           <p id="mgr-rep-subtitle" class="text-[11px] text-amber-300 truncate">متابعة المندوب: محمد الخليلي</p>
@@ -923,7 +1173,7 @@
         this.fbPut('products', { list: mgrState.products || [], updatedAt: ts, by: this.clientId });
         this.fbPut('reps', { list: mgrState.reps || [], updatedAt: ts, by: this.clientId });
         this.fbPut('rep_stocks', { map: mgrState.repStocks || {}, updatedAt: ts, by: this.clientId });
-        // v126: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
+        // v129: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
         this.fbPut('settings', {
           repTarget: mgrState.repTarget,
           maxDiscountPct: mgrState.maxDiscountPct !== undefined ? mgrState.maxDiscountPct : 5,
@@ -1688,7 +1938,7 @@
         ${false ? `
           <div class="bg-gradient-to-l from-emerald-600 to-emerald-800 text-white rounded-2xl p-3 shadow-md flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v126)</p>
+              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v129)</p>
               <p class="text-[10px] text-sky-100 truncate">${escapeHtml(availableMgrUpdate.notes || 'اضغط لتنزيل وتثبيت التحديث')}</p>
             </div>
             <button type="button" id="btn-mgr-install-update" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-xl shrink-0">تحديث الآن</button>
@@ -2235,7 +2485,7 @@
           const repsList = Array.isArray(mgrState.reps) ? mgrState.reps : [];
           let restoredTotalUnits = 0;
           candidates.forEach(inv => {
-            // v126: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
+            // v129: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
             const cleanRepName = String(inv.repName || '').trim();
             const matchedRep = repsList.find(r => r && r.id === inv.repId)
               || repsList.find(r => r && String(r.name || '').trim() === cleanRepName)
@@ -2303,7 +2553,7 @@
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-rose-700 flex items-center gap-1.5">
                 <i data-lucide="lock" class="w-4 h-4"></i>
-                <span>إغلاق اليوم وحفظ التقرير الكامل (v126)</span>
+                <span>إغلاق اليوم وحفظ التقرير الكامل (v129)</span>
               </h3>
               <button type="button" id="mcd-cancel" class="text-xs font-bold text-slate-500 px-2 py-1">إلغاء</button>
             </div>
@@ -3472,12 +3722,12 @@
           saveMgrState();
           clearTimeout(_rlSyncTimer);
           _rlSyncTimer = setTimeout(() => {
-            try { MgrSyncService.fbPut('rep_stocks', { map: mgrState.repStocks, ts: Date.now(), by: MgrSyncService.clientId }); } catch (e) {}
+            try { MgrSyncService.fbPut('rep_stocks', { map: mgrState.repStocks, ts: Date.now(), by: MgrSyncService.clientId, targetEmail: (typeof window.getMgrTrackedRepEmail === 'function' ? window.getMgrTrackedRepEmail() : '') }); } catch (e) {}
           }, 900);
         };
         document.getElementById('rl-close')?.addEventListener('click', () => {
           saveMgrState();
-          try { MgrSyncService.fbPut('rep_stocks', { map: mgrState.repStocks, ts: Date.now(), by: MgrSyncService.clientId }); } catch (e) {}
+          try { MgrSyncService.fbPut('rep_stocks', { map: mgrState.repStocks, ts: Date.now(), by: MgrSyncService.clientId, targetEmail: (typeof window.getMgrTrackedRepEmail === 'function' ? window.getMgrTrackedRepEmail() : '') }); } catch (e) {}
           closeModal();
           render();
         });
@@ -3562,7 +3812,7 @@
         document.getElementById('rl-save')?.addEventListener('click', async () => {
           saveMgrState();
           await MgrSyncService.fbPut('reps', { list: mgrState.reps, ts: Date.now(), by: MgrSyncService.clientId });
-          await MgrSyncService.fbPut('rep_stocks', { map: mgrState.repStocks, ts: Date.now(), by: MgrSyncService.clientId });
+          await MgrSyncService.fbPut('rep_stocks', { map: mgrState.repStocks, ts: Date.now(), by: MgrSyncService.clientId, targetEmail: (typeof window.getMgrTrackedRepEmail === 'function' ? window.getMgrTrackedRepEmail() : '') });
           MgrSyncService.pushManagerUpdate(`تم تحديث حمولة المندوب ${rep.name}`);
           closeModal();
           showToast(`تم حفظ ومزامنة كميات ${rep.name} ✓`);
@@ -4190,7 +4440,7 @@
     });
 
     document.getElementById('btn-mgr-unlock').addEventListener('click', tryUnlock);
-    // v126: PC Keyboard support for PIN lock screen
+    // v129: PC Keyboard support for PIN lock screen
     document.addEventListener('keydown', (ev) => {
       const lk = document.getElementById('mgr-lock-screen');
       if (!lk || lk.classList.contains('hidden')) return;
@@ -4544,7 +4794,7 @@
       document.body.appendChild(wrap);
     }
 
-    // === v126: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
+    // === v129: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
     window.buildIdriscoDailyClosure = function(invList, expList, dateStr, closedBy) {
       const invs = Array.isArray(invList) ? invList.filter(Boolean) : [];
       const exps = Array.isArray(expList) ? expList.filter(Boolean) : [];
@@ -4678,9 +4928,9 @@
   </script>
 
 <script>
-/* ===== EDRISCO v126 Firebase Auth Module (manager) ===== */
+/* ===== EDRISCO v129 Firebase Auth Module (manager) ===== */
 window.IdriscoAuth = (function() {
-  const STORE_KEY = 'idrisco_auth_session_v126_manager';
+  const STORE_KEY = 'idrisco_auth_session_v129_manager';
   const ADMIN_EMAIL = 'admin@idrisco.app';
   const ROLE = 'manager';
 
@@ -4961,7 +5211,7 @@ window.IdriscoAuth = (function() {
 </script>
 
 <script>
-/* ===== EDRISCO v126: Track Rep by Firebase Email (Manager) ===== */
+/* ===== EDRISCO v129: Track Rep by Firebase Email (Manager) ===== */
 (function() {
   const TRACK_KEY = 'idrisco_mgr_tracked_rep_email_v1';
   const HIST_KEY = 'idrisco_mgr_tracked_emails_hist_v1';
@@ -5078,6 +5328,115 @@ window.IdriscoAuth = (function() {
   }
 
   window.addEventListener('load', mountTrackPill);
+})();
+</script>
+
+<script>
+/* ===== EDRISCO v129: Single-Device Lock + Per-Rep Email Notification Filter ===== */
+window.IdriscoDeviceLock = (function() {
+  const DEV_KEY = 'idrisco_device_id_v1';
+  const BASE = 'https://mysupergame-bf2f1-default-rtdb.firebaseio.com/idrisco_sync/active_sessions';
+
+  function getDeviceId() {
+    try {
+      let id = localStorage.getItem(DEV_KEY);
+      if (!id) {
+        id = 'dev-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+        localStorage.setItem(DEV_KEY, id);
+      }
+      return id;
+    } catch (e) { return 'dev-fallback'; }
+  }
+
+  function emailKey(em) {
+    return String(em || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+  }
+
+  function authQ() {
+    const tok = (window.IdriscoAuth && typeof window.IdriscoAuth.getToken === 'function') ? window.IdriscoAuth.getToken() : '';
+    return tok ? ('?auth=' + encodeURIComponent(tok)) : '';
+  }
+
+  async function claimSession(email) {
+    const ek = emailKey(email);
+    if (!ek) return;
+    try {
+      await fetch(`${BASE}/${ek}.json${authQ()}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          deviceId: getDeviceId(),
+          email: String(email || '').trim().toLowerCase(),
+          loginAt: Date.now(),
+          ua: (navigator.userAgent || '').slice(0, 80)
+        })
+      });
+    } catch (e) {}
+  }
+
+  async function verifySession() {
+    if (!window.IdriscoAuth || !window.IdriscoAuth.getEmail) return true;
+    const em = window.IdriscoAuth.getEmail();
+    if (!em) return true;
+    if (!navigator.onLine) return true; // Never kick user out offline!
+    const ek = emailKey(em);
+    try {
+      const aq = authQ();
+      const sep = aq ? '&' : '?';
+      const res = await fetch(`${BASE}/${ek}.json${aq}${sep}t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return true;
+      const remote = await res.json();
+      if (!remote || !remote.deviceId) {
+        // First time on this account — claim it
+        claimSession(em);
+        return true;
+      }
+      if (String(remote.deviceId) !== String(getDeviceId())) {
+        // Another device took over this account!
+        window.IdriscoAuth.signOut();
+        window.IdriscoAuth.openModal();
+        setTimeout(() => {
+          const errBox = document.getElementById('ia-err');
+          if (errBox) {
+            errBox.textContent = '⚠️ تم فتح هذا الحساب من جهاز آخر. لا يمكن تشغيل نفس الحساب على أكثر من جهاز واحد.';
+            errBox.style.display = 'block';
+          }
+        }, 120);
+        return false;
+      }
+      return true;
+    } catch (e) { return true; }
+  }
+
+  // Helper: check if a targeted notification belongs to this logged-in rep email
+  window.idriscoShouldShowAlert = function(alertObj) {
+    if (!alertObj) return false;
+    const target = String((alertObj.targetEmail || '')).trim().toLowerCase();
+    if (!target) return true; // broadcast message to all
+    const me = (window.IdriscoAuth && window.IdriscoAuth.getEmail) ? String(window.IdriscoAuth.getEmail() || '').trim().toLowerCase() : '';
+    return !!me && me === target;
+  };
+
+  // Wrap signIn once to claim single-device session automatically on login
+  function hookSignIn() {
+    if (!window.IdriscoAuth || window.IdriscoAuth._v129Hooked) return;
+    const orig = window.IdriscoAuth.signIn;
+    window.IdriscoAuth.signIn = async function(email, pass) {
+      const s = await orig.call(window.IdriscoAuth, email, pass);
+      await claimSession(s && s.email ? s.email : email);
+      return s;
+    };
+    window.IdriscoAuth._v129Hooked = true;
+  }
+
+  window.addEventListener('load', () => {
+    hookSignIn();
+    setTimeout(verifySession, 2200);
+  });
+  window.addEventListener('online', () => { verifySession(); });
+  setInterval(() => { if (!document.hidden) verifySession(); }, 35000);
+
+  return { getDeviceId, claimSession, verifySession, emailKey };
 })();
 </script>
 </body>
