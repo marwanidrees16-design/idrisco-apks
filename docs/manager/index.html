@@ -168,7 +168,7 @@
       contain-intrinsic-size: 130px;
     }
   
-    /* === IDRISCO 2027 v124 UNIFIED DESIGN & PERFORMANCE === */
+    /* === IDRISCO 2027 v125 UNIFIED DESIGN & PERFORMANCE === */
     :root {
       --idr-emerald-950: #022c22;
       --idr-emerald-800: #065f46;
@@ -254,14 +254,14 @@
     }
   </style>
 
-<style id='ota-v124-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
+<style id='ota-v125-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Manager Lock / Splash Screen (v124 Executive Design) -->
+    <!-- Manager Lock / Splash Screen (v125 Executive Design) -->
     <section id="mgr-lock-screen" style="position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 20% 10%, rgba(16,185,129,0.28), transparent 45%),radial-gradient(circle at 85% 90%, rgba(245,158,11,0.22), transparent 45%),linear-gradient(160deg,#021d17 0%,#063a2e 48%,#0b1526 100%);" class="mobile-safe-top mobile-safe-bottom text-white flex flex-col items-center justify-between px-4 py-5 sm:p-8 text-center overflow-y-auto">
       <div class="w-full max-w-md flex justify-between items-center shrink-0">
-        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(251,191,36,0.45);" class="text-[11px] sm:text-xs font-extrabold text-amber-300 px-3.5 py-1.5 rounded-full tracking-wide">بوابة الإدارة • v124</span>
+        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(251,191,36,0.45);" class="text-[11px] sm:text-xs font-extrabold text-amber-300 px-3.5 py-1.5 rounded-full tracking-wide">بوابة الإدارة • v125</span>
         <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);" class="text-[11px] sm:text-xs font-bold text-emerald-100/90 px-3 py-1.5 rounded-full">إدريسكو • الأردن</span>
       </div>
 
@@ -323,7 +323,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v124</span>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v125</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="متصل بالمزامنة"></span>
           </div>
           <p id="mgr-rep-subtitle" class="text-[11px] text-amber-300 truncate">متابعة المندوب: محمد الخليلي</p>
@@ -855,7 +855,7 @@
         this.fbPut('products', { list: mgrState.products || [], updatedAt: ts, by: this.clientId });
         this.fbPut('reps', { list: mgrState.reps || [], updatedAt: ts, by: this.clientId });
         this.fbPut('rep_stocks', { map: mgrState.repStocks || {}, updatedAt: ts, by: this.clientId });
-        // v124: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
+        // v125: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
         this.fbPut('settings', {
           repTarget: mgrState.repTarget,
           maxDiscountPct: mgrState.maxDiscountPct !== undefined ? mgrState.maxDiscountPct : 5,
@@ -1620,7 +1620,7 @@
         ${false ? `
           <div class="bg-gradient-to-l from-emerald-600 to-emerald-800 text-white rounded-2xl p-3 shadow-md flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v124)</p>
+              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v125)</p>
               <p class="text-[10px] text-sky-100 truncate">${escapeHtml(availableMgrUpdate.notes || 'اضغط لتنزيل وتثبيت التحديث')}</p>
             </div>
             <button type="button" id="btn-mgr-install-update" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-xl shrink-0">تحديث الآن</button>
@@ -2167,7 +2167,7 @@
           const repsList = Array.isArray(mgrState.reps) ? mgrState.reps : [];
           let restoredTotalUnits = 0;
           candidates.forEach(inv => {
-            // v124: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
+            // v125: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
             const cleanRepName = String(inv.repName || '').trim();
             const matchedRep = repsList.find(r => r && r.id === inv.repId)
               || repsList.find(r => r && String(r.name || '').trim() === cleanRepName)
@@ -2235,7 +2235,7 @@
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-rose-700 flex items-center gap-1.5">
                 <i data-lucide="lock" class="w-4 h-4"></i>
-                <span>إغلاق اليوم وحفظ التقرير الكامل (v124)</span>
+                <span>إغلاق اليوم وحفظ التقرير الكامل (v125)</span>
               </h3>
               <button type="button" id="mcd-cancel" class="text-xs font-bold text-slate-500 px-2 py-1">إلغاء</button>
             </div>
@@ -4122,7 +4122,7 @@
     });
 
     document.getElementById('btn-mgr-unlock').addEventListener('click', tryUnlock);
-    // v124: PC Keyboard support for PIN lock screen
+    // v125: PC Keyboard support for PIN lock screen
     document.addEventListener('keydown', (ev) => {
       const lk = document.getElementById('mgr-lock-screen');
       if (!lk || lk.classList.contains('hidden')) return;
@@ -4476,7 +4476,7 @@
       document.body.appendChild(wrap);
     }
 
-    // === v124: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
+    // === v125: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
     window.buildIdriscoDailyClosure = function(invList, expList, dateStr, closedBy) {
       const invs = Array.isArray(invList) ? invList.filter(Boolean) : [];
       const exps = Array.isArray(expList) ? expList.filter(Boolean) : [];
@@ -4610,9 +4610,9 @@
   </script>
 
 <script>
-/* ===== EDRISCO v124 Firebase Auth Module (manager) ===== */
+/* ===== EDRISCO v125 Firebase Auth Module (manager) ===== */
 window.IdriscoAuth = (function() {
-  const STORE_KEY = 'idrisco_auth_session_v124_manager';
+  const STORE_KEY = 'idrisco_auth_session_v125_manager';
   const ADMIN_EMAIL = 'admin@idrisco.app';
   const ROLE = 'manager';
 
@@ -4775,9 +4775,14 @@ window.IdriscoAuth = (function() {
         ` : `
           <p style="margin:0 0 10px;font-size:11.5px;color:#475569;line-height:1.5;">سجّل الدخول بالإيميل وكلمة السر <b>مرة واحدة فقط</b>. بعدها يبقى التطبيق يفتح تلقائياً بالباسورد/PIN ويجدّد الجلسة بالخلفية.</p>
           <label style="display:block;font-size:11px;font-weight:800;color:#334155;margin-bottom:4px;">البريد الإلكتروني</label>
-          <input id="ia-email" type="email" value="admin@idrisco.app" dir="ltr" placeholder="name@idrisco.app" style="width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px;outline:none;" />
+          <input id="ia-email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="admin@idrisco.app" dir="ltr" placeholder="name@idrisco.app" style="width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:11px 12px;font-size:14px;margin-bottom:10px;outline:none;background:#f8fafc;" />
           <label style="display:block;font-size:11px;font-weight:800;color:#334155;margin-bottom:4px;">كلمة السر</label>
-          <input id="ia-pass" type="password" dir="ltr" placeholder="••••••••" style="width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px;outline:none;" />
+          <div style="position:relative;margin-bottom:10px;">
+            <input id="ia-pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" dir="ltr" placeholder="••••••••" style="width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:11px 44px 11px 12px;font-size:14px;outline:none;background:#f8fafc;" />
+            <button type="button" id="ia-toggle-pass" aria-label="إظهار أو إخفاء كلمة السر" style="position:absolute;top:50%;right:6px;transform:translateY(-50%);width:34px;height:34px;border:none;background:transparent;color:#065f46;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:8px;">
+              <svg id="ia-eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
           <div id="ia-err" style="display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:10px;padding:8px;font-size:11.5px;font-weight:700;margin-bottom:10px;"></div>
           <button type="button" id="ia-submit" style="width:100%;background:linear-gradient(135deg,#047857,#065f46);color:#fff;border:none;border-radius:12px;padding:11px;font-size:13px;font-weight:900;cursor:pointer;">دخول وتأمين الاتصال</button>
         `}
@@ -4796,7 +4801,30 @@ window.IdriscoAuth = (function() {
       rf.textContent = r ? 'تم التجديد ✓' : 'تعذر التجديد';
       if (r) setTimeout(() => wrap.remove(), 600);
     };
+    const tp = document.getElementById('ia-toggle-pass');
+    const pi = document.getElementById('ia-pass');
+    const ei = document.getElementById('ia-email');
+    if (tp && pi) {
+      tp.onclick = () => {
+        const show = pi.type === 'password';
+        pi.type = show ? 'text' : 'password';
+        tp.style.color = show ? '#d97706' : '#065f46';
+        const svg = document.getElementById('ia-eye-icon');
+        if (svg) {
+          svg.innerHTML = show
+            ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+            : '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>';
+        }
+        try { pi.focus(); } catch (e) {}
+      };
+    }
+    if (ei && pi) {
+      ei.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pi.focus(); } });
+    }
     const sub = document.getElementById('ia-submit');
+    if (pi && sub) {
+      pi.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sub.click(); } });
+    }
     if (sub) sub.onclick = async () => {
       const errBox = document.getElementById('ia-err');
       errBox.style.display = 'none';
@@ -4865,7 +4893,7 @@ window.IdriscoAuth = (function() {
 </script>
 
 <script>
-/* ===== EDRISCO v124: Track Rep by Firebase Email (Manager) ===== */
+/* ===== EDRISCO v125: Track Rep by Firebase Email (Manager) ===== */
 (function() {
   const TRACK_KEY = 'idrisco_mgr_tracked_rep_email_v1';
   const HIST_KEY = 'idrisco_mgr_tracked_emails_hist_v1';

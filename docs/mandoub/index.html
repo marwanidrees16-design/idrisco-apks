@@ -488,7 +488,7 @@
     }
 
   
-    /* === IDRISCO 2027 v124 UNIFIED DESIGN & PERFORMANCE === */
+    /* === IDRISCO 2027 v125 UNIFIED DESIGN & PERFORMANCE === */
     button { transition: transform 0.12s ease, opacity 0.12s ease; }
     .overflow-y-auto > div { contain: layout style; }
 
@@ -557,7 +557,7 @@
     }
   </style>
 
-<style id='ota-v124-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
+<style id='ota-v125-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
 </head>
 <body>
   <div class="app-shell flex flex-col">
@@ -630,7 +630,7 @@
 
         <div id="pin-lock-box" style="background:rgba(7,22,24,0.86);border:1px solid rgba(255,255,255,0.16);box-shadow:0 24px 60px rgba(0,0,0,0.5);" class="w-full max-w-sm rounded-[32px] p-5 space-y-4">
           <div class="space-y-0.5">
-            <p class="text-base font-extrabold text-white">تسجيل دخول المندوب <span style="background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);" class="text-[10px] font-extrabold text-amber-300 px-2 py-0.5 rounded-full mr-1">v124</span></p>
+            <p class="text-base font-extrabold text-white">تسجيل دخول المندوب <span style="background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);" class="text-[10px] font-extrabold text-amber-300 px-2 py-0.5 rounded-full mr-1">v125</span></p>
             <p class="text-xs text-emerald-200/90">أدخل رمز المرور المكون من 4 أرقام</p>
           </div>
           <div class="flex items-center justify-center gap-3">
@@ -689,7 +689,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">EDRISCO PRO 2027</h1><span class="text-[9px] font-bold bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 px-1.5 py-0.5 rounded-md shrink-0">v124</span>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">EDRISCO PRO 2027</h1><span class="text-[9px] font-bold bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 px-1.5 py-0.5 rounded-md shrink-0">v125</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="متصل بالمزامنة"></span>
           </div>
           <p id="header-rep-name" class="text-[11px] sm:text-xs text-amber-200/95 leading-tight truncate">المندوب: محمد الخليلي</p>
@@ -8873,7 +8873,7 @@
               <h2 class="text-base font-extrabold truncate">${escapeHtml(state.repName || 'المندوب')}</h2>
               <p class="text-xs text-emerald-200 truncate">${escapeHtml(state.companyName || 'ادريسكو للتجارة والتوزيع')} • ${escapeHtml(state.repPhone || '')}</p>
             </div>
-            <span class="text-[10px] font-bold bg-emerald-400/20 px-2 py-1 rounded-lg">v124</span>
+            <span class="text-[10px] font-bold bg-emerald-400/20 px-2 py-1 rounded-lg">v125</span>
           </div>
 
           ${(state.reps && state.reps.length > 0) ? `
@@ -9699,9 +9699,9 @@
 
 
 <script>
-/* ===== EDRISCO v124 Firebase Auth Module (rep) ===== */
+/* ===== EDRISCO v125 Firebase Auth Module (rep) ===== */
 window.IdriscoAuth = (function() {
-  const STORE_KEY = 'idrisco_auth_session_v124_rep';
+  const STORE_KEY = 'idrisco_auth_session_v125_rep';
   const ADMIN_EMAIL = 'admin@idrisco.app';
   const ROLE = 'rep';
 
@@ -9864,9 +9864,14 @@ window.IdriscoAuth = (function() {
         ` : `
           <p style="margin:0 0 10px;font-size:11.5px;color:#475569;line-height:1.5;">سجّل الدخول بالإيميل وكلمة السر <b>مرة واحدة فقط</b>. بعدها يبقى التطبيق يفتح تلقائياً بالباسورد/PIN ويجدّد الجلسة بالخلفية.</p>
           <label style="display:block;font-size:11px;font-weight:800;color:#334155;margin-bottom:4px;">البريد الإلكتروني</label>
-          <input id="ia-email" type="email" value="ahmad@idrisco.app" dir="ltr" placeholder="name@idrisco.app" style="width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px;outline:none;" />
+          <input id="ia-email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="ahmad@idrisco.app" dir="ltr" placeholder="name@idrisco.app" style="width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:11px 12px;font-size:14px;margin-bottom:10px;outline:none;background:#f8fafc;" />
           <label style="display:block;font-size:11px;font-weight:800;color:#334155;margin-bottom:4px;">كلمة السر</label>
-          <input id="ia-pass" type="password" dir="ltr" placeholder="••••••••" style="width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px;outline:none;" />
+          <div style="position:relative;margin-bottom:10px;">
+            <input id="ia-pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" dir="ltr" placeholder="••••••••" style="width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:11px 44px 11px 12px;font-size:14px;outline:none;background:#f8fafc;" />
+            <button type="button" id="ia-toggle-pass" aria-label="إظهار أو إخفاء كلمة السر" style="position:absolute;top:50%;right:6px;transform:translateY(-50%);width:34px;height:34px;border:none;background:transparent;color:#065f46;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:8px;">
+              <svg id="ia-eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
           <div id="ia-err" style="display:none;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:10px;padding:8px;font-size:11.5px;font-weight:700;margin-bottom:10px;"></div>
           <button type="button" id="ia-submit" style="width:100%;background:linear-gradient(135deg,#047857,#065f46);color:#fff;border:none;border-radius:12px;padding:11px;font-size:13px;font-weight:900;cursor:pointer;">دخول وتأمين الاتصال</button>
         `}
@@ -9885,7 +9890,30 @@ window.IdriscoAuth = (function() {
       rf.textContent = r ? 'تم التجديد ✓' : 'تعذر التجديد';
       if (r) setTimeout(() => wrap.remove(), 600);
     };
+    const tp = document.getElementById('ia-toggle-pass');
+    const pi = document.getElementById('ia-pass');
+    const ei = document.getElementById('ia-email');
+    if (tp && pi) {
+      tp.onclick = () => {
+        const show = pi.type === 'password';
+        pi.type = show ? 'text' : 'password';
+        tp.style.color = show ? '#d97706' : '#065f46';
+        const svg = document.getElementById('ia-eye-icon');
+        if (svg) {
+          svg.innerHTML = show
+            ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.8 21.8 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+            : '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>';
+        }
+        try { pi.focus(); } catch (e) {}
+      };
+    }
+    if (ei && pi) {
+      ei.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); pi.focus(); } });
+    }
     const sub = document.getElementById('ia-submit');
+    if (pi && sub) {
+      pi.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); sub.click(); } });
+    }
     if (sub) sub.onclick = async () => {
       const errBox = document.getElementById('ia-err');
       errBox.style.display = 'none';
