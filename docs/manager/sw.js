@@ -1,4 +1,4 @@
-const CACHE_NAME = 'idrisco-manager-ota-v133';
+const CACHE_NAME = 'idrisco-manager-ota-v135';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
