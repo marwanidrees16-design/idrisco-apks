@@ -488,7 +488,7 @@
     }
 
   
-    /* === IDRISCO 2027 v131 UNIFIED DESIGN & PERFORMANCE === */
+    /* === IDRISCO 2027 v133 UNIFIED DESIGN & PERFORMANCE === */
     button { transition: transform 0.12s ease, opacity 0.12s ease; }
     .overflow-y-auto > div { contain: layout style; }
 
@@ -557,10 +557,10 @@
     }
   </style>
 
-<style id='ota-v131-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
+<style id='ota-v133-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
 
-<style id="idrisco-redesign-v131">
-/* ===== EDRISCO 2027 Executive Redesign (v131) — Zero Features Removed ===== */
+<style id="idrisco-redesign-v133">
+/* ===== EDRISCO 2027 Executive Redesign (v133) — Zero Features Removed ===== */
 :root {
   --idr-deep: #022c1e;
   --idr-emerald: #064e3b;
@@ -692,8 +692,8 @@ tbody tr:nth-child(even) {
 </style>
 
 
-<style id="idrisco-polish-v131">
-/* ===== EDRISCO v131 Visual Polish + Upgraded Login Modal ===== */
+<style id="idrisco-polish-v133">
+/* ===== EDRISCO v133 Visual Polish + Upgraded Login Modal ===== */
 #idrisco-auth-modal > div {
   border-radius: 26px !important;
   border: 2px solid #fbbf24 !important;
@@ -739,7 +739,7 @@ tbody tr:nth-child(even) {
 </style>
 
 
-<style id="idrisco-topbar-v131">
+<style id="idrisco-topbar-v133">
 #idrisco-top-account-bar {
   display: flex;
   align-items: center;
@@ -792,7 +792,7 @@ tbody tr:nth-child(even) {
 }
 </style>
 
-<script id="idrisco-iso-helper-v131">
+<script id="idrisco-iso-helper-v133">
 window.idriscoEmailKey = function(email) {
   return String(email || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
 };
@@ -815,13 +815,104 @@ window.idriscoMountTopAccountBar = function() {
 };
 </script>
 
+
+<style id="idrisco-rep-lock-emerald-v133">
+/* Match Manager's Luxury Emerald & Gold Lock Screen */
+#splash-screen {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(16, 185, 129, 0.44), transparent 46%),
+    radial-gradient(circle at 84% 80%, rgba(251, 191, 36, 0.24), transparent 46%),
+    linear-gradient(155deg, #022c1e 0%, #064e3b 46%, #022217 100%) !important;
+  color: #ffffff !important;
+}
+#splash-screen::before {
+  content: "";
+  position: fixed;
+  top: -80px;
+  right: -80px;
+  width: 240px;
+  height: 240px;
+  border-radius: 999px;
+  border: 2px solid rgba(251, 191, 36, 0.20);
+  pointer-events: none;
+  z-index: 0;
+}
+#splash-screen::after {
+  content: "";
+  position: fixed;
+  bottom: -90px;
+  left: -90px;
+  width: 260px;
+  height: 260px;
+  border-radius: 999px;
+  border: 2px solid rgba(52, 211, 153, 0.18);
+  pointer-events: none;
+  z-index: 0;
+}
+#splash-screen > * {
+  position: relative;
+  z-index: 1;
+}
+#splash-screen #splash-greeting {
+  background: rgba(2, 44, 30, 0.72) !important;
+  border: 1px solid rgba(251, 191, 36, 0.55) !important;
+  color: #fef08a !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+#splash-screen #pin-lock-box {
+  background: linear-gradient(165deg, rgba(6, 78, 59, 0.86), rgba(2, 34, 23, 0.94)) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.55) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 28px rgba(251, 191, 36, 0.14) !important;
+  padding: 18px 16px !important;
+}
+#splash-screen [data-pin-k]:not([data-pin-k="del"]):not([data-pin-k="clear"]) {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.24) 0%, rgba(6, 78, 59, 0.55) 100%) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.34) !important;
+  color: #fefce8 !important;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  border-radius: 18px !important;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease !important;
+}
+#splash-screen [data-pin-k]:not([data-pin-k="del"]):not([data-pin-k="clear"]):active {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%) !important;
+  border-color: #fef08a !important;
+  color: #022c22 !important;
+  transform: scale(0.95) !important;
+}
+#splash-screen [data-pin-k="del"] {
+  background: linear-gradient(180deg, rgba(225, 29, 72, 0.32), rgba(136, 19, 55, 0.48)) !important;
+  border: 1.5px solid rgba(251, 113, 133, 0.52) !important;
+  border-radius: 18px !important;
+}
+#splash-screen #btn-enter-app {
+  background: linear-gradient(95deg, #d97706 0%, #fbbf24 48%, #f59e0b 100%) !important;
+  color: #022c22 !important;
+  border: 1.5px solid #fef08a !important;
+  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.42) !important;
+  border-radius: 18px !important;
+  font-weight: 900 !important;
+}
+#splash-screen #pin-dots > span,
+#splash-screen #pin-dots > div {
+  border-color: rgba(251, 191, 36, 0.72) !important;
+}
+/* Responsive wide desktop side-by-side feel */
+@media (min-width: 780px) {
+  #splash-screen #pin-lock-box {
+    max-width: 400px !important;
+    padding: 24px 22px !important;
+  }
+}
+</style>
+
 </head>
 <body>
-<!-- EDRISCO v131 Luxury Cinematic Splash Screen (60fps eased 0% -> 100%, ~3.2s) -->
-<style id="idrisco-splash-v131-css">
+<!-- EDRISCO v133 Luxury Cinematic Splash Screen (60fps eased 0% -> 100%, ~3.2s) -->
+<style id="idrisco-splash-v133-css">
   @keyframes idrHaloSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes idrPulseGlow { 0%,100% { opacity: .55; transform: scale(.96); } 50% { opacity: .95; transform: scale(1.04); } }
-  #idrisco-splash-v131 {
+  #idrisco-splash-v133 {
     position: fixed; inset: 0; z-index: 999999;
     background:
       radial-gradient(circle at 50% 34%, rgba(16,185,129,0.42) 0%, rgba(6,78,59,0.92) 42%, #021c14 100%);
@@ -830,29 +921,49 @@ window.idriscoMountTopAccountBar = function() {
     transition: opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1);
     overflow: hidden;
   }
-  #idrisco-splash-v131 .idr-ambient {
+  #idrisco-splash-v133 .idr-ambient {
     position: absolute; width: 320px; height: 320px; border-radius: 999px;
     background: radial-gradient(circle, rgba(251,191,36,0.28) 0%, rgba(16,185,129,0.12) 45%, transparent 70%);
     pointer-events: none; animation: idrPulseGlow 2.4s ease-in-out infinite;
   }
-  #idrisco-splash-v131 .idr-halo {
-    position: absolute; inset: -12px; border-radius: 999px;
-    border: 1.5px dashed rgba(254,240,138,0.42);
-    animation: idrHaloSpin 12s linear infinite;
+  #idrisco-splash-v133 .idr-halo {
+    position: absolute; inset: -14px; border-radius: 999px;
+    border: 2px dashed rgba(254,240,138,0.48);
+    box-shadow: 0 0 24px rgba(251,191,36,0.16), inset 0 0 18px rgba(16,185,129,0.22);
+    animation: idrHaloSpin 16s linear infinite;
+  }
+  #idrisco-splash-v133 .idr-halo-inner {
+    position: absolute; inset: 14px; border-radius: 999px;
+    border: 1px solid rgba(52,211,153,0.38);
+    animation: idrPulseGlow 2.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes idrGoldShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  #idrisco-splash-v133 h2 {
+    background-size: 200% auto !important;
+    animation: idrGoldShimmer 3.2s linear infinite;
+    filter: drop-shadow(0 2px 10px rgba(251,191,36,0.28));
+  }
+  #idrisco-splash-v133 #idr130-ring {
+    filter: drop-shadow(0 0 8px rgba(251,191,36,0.58));
   }
 </style>
-<div id="idrisco-splash-v131">
+<div id="idrisco-splash-v133">
   <div class="idr-ambient"></div>
 
   <!-- Top Mini Brand Badge -->
   <div style="position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(2,44,30,0.72);border:1px solid rgba(251,191,36,0.48);border-radius:999px;padding:5px 14px;margin-bottom:26px;font-size:11px;font-weight:800;color:#fde68a;box-shadow:0 6px 20px rgba(0,0,0,0.3);">
     <span style="width:7px;height:7px;border-radius:999px;background:#34d399;box-shadow:0 0 8px #34d399;"></span>
-    <span>الأردن • الإصدار v131</span>
+    <span>الأردن • الإصدار v133</span>
   </div>
 
   <!-- Dual-Ring Progress Circle with Official Idrisco Logo Inside -->
   <div style="position:relative;z-index:2;width:196px;height:196px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;">
     <div class="idr-halo"></div>
+    <div class="idr-halo-inner"></div>
     <svg viewBox="0 0 180 180" width="196" height="196" style="transform:rotate(-90deg);filter:drop-shadow(0 0 18px rgba(251,191,36,0.48));">
       <defs>
         <linearGradient id="idr130-grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -891,14 +1002,14 @@ window.idriscoMountTopAccountBar = function() {
 </div>
 <script>
 (function() {
-  const splash = document.getElementById('idrisco-splash-v131');
+  const splash = document.getElementById('idrisco-splash-v133');
   const ring = document.getElementById('idr130-ring');
   const pctEl = document.getElementById('idr130-pct');
   const barEl = document.getElementById('idr130-bar');
   const stEl = document.getElementById('idr130-status');
   if (!splash || !ring || !pctEl) return;
   const CIRC = 490.09;
-  const DURATION = 3100; // smooth 3.1s cinematic progress
+  const DURATION = 3800; // balanced 3.8s smooth S-curve cinematic progress
   const start = performance.now ? performance.now() : Date.now();
   let done = false;
   const steps = [
@@ -934,7 +1045,7 @@ window.idriscoMountTopAccountBar = function() {
     const elapsed = (now || Date.now()) - start;
     const t = Math.min(1, elapsed / DURATION);
     // Smooth cubic ease-out with slight pause feel near 88% before finishing cleanly
-    const eased = 1 - Math.pow(1 - t, 2.35);
+    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     renderPct(eased * 100);
     if (t < 1 && !done) {
       (window.requestAnimationFrame || ((cb) => setTimeout(() => cb(Date.now()), 16)))(tick);
@@ -944,7 +1055,7 @@ window.idriscoMountTopAccountBar = function() {
   }
   (window.requestAnimationFrame || ((cb) => setTimeout(() => cb(Date.now()), 16)))(tick);
   // Safety cap so it never hangs
-  setTimeout(closeSplash, 4200);
+  setTimeout(closeSplash, 5200);
 })();
 </script>
 
@@ -995,7 +1106,7 @@ window.idriscoMountTopAccountBar = function() {
       <div class="w-full flex justify-between items-center text-[11px] text-slate-300/90 shrink-0">
         <span id="splash-greeting" class="bg-white/10 border border-white/15 px-3 py-1 rounded-full font-bold text-amber-200">أهلاً بك</span>
         <div class="flex items-center gap-1.5">
-          <span id="splash-date-label" class="font-bold text-slate-200">الأردن • د.أ</span>
+          <span id="splash-date-label" class="font-bold text-amber-200 inline-flex items-center gap-1.5"><svg id="idr-rep-jo-flag" width="18" height="12" viewBox="0 0 24 16" style="border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,0.35);"><rect width="24" height="5.33" fill="#000"/><rect y="5.33" width="24" height="5.33" fill="#fff"/><rect y="10.66" width="24" height="5.34" fill="#007a3d"/><polygon points="0,0 11,8 0,16" fill="#ce1126"/><circle cx="3.6" cy="8" r="1.2" fill="#fff"/></svg>الأردن • د.أ</span>
           <button type="button" id="btn-splash-dark" class="bg-white/10 border border-white/15 p-1.5 rounded-full text-amber-300" title="الوضع الليلي">
             <i data-lucide="moon" class="w-3.5 h-3.5"></i>
           </button>
@@ -1020,7 +1131,7 @@ window.idriscoMountTopAccountBar = function() {
 
         <div id="pin-lock-box" style="background:rgba(7,22,24,0.86);border:1px solid rgba(255,255,255,0.16);box-shadow:0 24px 60px rgba(0,0,0,0.5);" class="w-full max-w-sm rounded-[32px] p-5 space-y-4">
           <div class="space-y-0.5">
-            <p class="text-base font-extrabold text-white">تسجيل دخول المندوب <span style="background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);" class="text-[10px] font-extrabold text-amber-300 px-2 py-0.5 rounded-full mr-1">v131</span></p>
+            <p class="text-base font-extrabold text-white">تسجيل دخول المندوب <span style="background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);" class="text-[10px] font-extrabold text-amber-300 px-2 py-0.5 rounded-full mr-1">v133</span></p>
             <p class="text-xs text-emerald-200/90">أدخل رمز المرور المكون من 4 أرقام</p>
           </div>
           <div class="flex items-center justify-center gap-3">
@@ -1079,7 +1190,7 @@ window.idriscoMountTopAccountBar = function() {
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">EDRISCO PRO 2027</h1><span class="text-[9px] font-bold bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 px-1.5 py-0.5 rounded-md shrink-0">v131</span>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">EDRISCO PRO 2027</h1><span class="text-[9px] font-bold bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 px-1.5 py-0.5 rounded-md shrink-0">v133</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="متصل بالمزامنة"></span>
           </div>
           <p id="header-rep-name" class="text-[11px] sm:text-xs text-amber-200/95 leading-tight truncate">المندوب: محمد الخليلي</p>
@@ -2219,6 +2330,26 @@ window.idriscoMountTopAccountBar = function() {
         });
         try { localStorage.setItem('idrisco_invoices_backup_v1', JSON.stringify(merged)); } catch (e) {}
         return { merged, needPush, effectiveClear };
+      },
+      async pullFromFirebase() {
+        if (!this.firebaseConfig.enabled) return null;
+        try {
+          const aq = this.authQuery();
+          const sep = aq ? '&' : '?';
+          let res = await fetch(`${this.basePath()}.json${aq}${sep}t=${Date.now()}`, { cache: 'no-store' });
+          if ((res.status === 401 || res.status === 403) && window.IdriscoAuth) {
+            await window.IdriscoAuth.refresh();
+            const aq2 = this.authQuery();
+            const sep2 = aq2 ? '&' : '?';
+            res = await fetch(`${this.basePath()}.json${aq2}${sep2}t=${Date.now()}`, { cache: 'no-store' });
+          }
+          if (!res.ok) return null;
+          const root = await res.json();
+          if (root && typeof root === 'object' && typeof this.applyCloudSnapshot === 'function') {
+            this.applyCloudSnapshot(root);
+          }
+          return root;
+        } catch (e) { return null; }
       },
       async fbGet(node) {
         if (!this.firebaseConfig.enabled) return null;
@@ -9284,7 +9415,7 @@ window.idriscoMountTopAccountBar = function() {
               <h2 class="text-base font-extrabold truncate">${escapeHtml(state.repName || 'المندوب')}</h2>
               <p class="text-xs text-emerald-200 truncate">${escapeHtml(state.companyName || 'ادريسكو للتجارة والتوزيع')} • ${escapeHtml(state.repPhone || '')}</p>
             </div>
-            <span class="text-[10px] font-bold bg-emerald-400/20 px-2 py-1 rounded-lg">v131</span>
+            <span class="text-[10px] font-bold bg-emerald-400/20 px-2 py-1 rounded-lg">v133</span>
           </div>
 
           ${(state.reps && state.reps.length > 0) ? `
@@ -10110,9 +10241,9 @@ window.idriscoMountTopAccountBar = function() {
 
 
 <script>
-/* ===== EDRISCO v131 Firebase Auth Module (rep) ===== */
+/* ===== EDRISCO v133 Firebase Auth Module (rep) ===== */
 window.IdriscoAuth = (function() {
-  const STORE_KEY = 'idrisco_auth_session_v131_rep';
+  const STORE_KEY = 'idrisco_auth_session_v133_rep';
   const ADMIN_EMAIL = 'admin@idrisco.app';
   const ROLE = 'rep';
 
@@ -10414,7 +10545,7 @@ window.IdriscoAuth = (function() {
 </script>
 
 <script>
-/* ===== EDRISCO v131: Single-Device Lock + Per-Rep Email Notification Filter ===== */
+/* ===== EDRISCO v133: Single-Device Lock + Per-Rep Email Notification Filter ===== */
 window.IdriscoDeviceLock = (function() {
   const DEV_KEY = 'idrisco_device_id_v1';
   const BASE = 'https://mysupergame-bf2f1-default-rtdb.firebaseio.com/idrisco_sync/active_sessions';
@@ -10501,14 +10632,14 @@ window.IdriscoDeviceLock = (function() {
 
   // Wrap signIn once to claim single-device session automatically on login
   function hookSignIn() {
-    if (!window.IdriscoAuth || window.IdriscoAuth._v131Hooked) return;
+    if (!window.IdriscoAuth || window.IdriscoAuth._v133Hooked) return;
     const orig = window.IdriscoAuth.signIn;
     window.IdriscoAuth.signIn = async function(email, pass) {
       const s = await orig.call(window.IdriscoAuth, email, pass);
       await claimSession(s && s.email ? s.email : email);
       return s;
     };
-    window.IdriscoAuth._v131Hooked = true;
+    window.IdriscoAuth._v133Hooked = true;
   }
 
   window.addEventListener('load', () => {

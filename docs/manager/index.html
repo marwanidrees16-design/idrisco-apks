@@ -168,7 +168,7 @@
       contain-intrinsic-size: 130px;
     }
   
-    /* === IDRISCO 2027 v131 UNIFIED DESIGN & PERFORMANCE === */
+    /* === IDRISCO 2027 v133 UNIFIED DESIGN & PERFORMANCE === */
     :root {
       --idr-emerald-950: #022c22;
       --idr-emerald-800: #065f46;
@@ -254,10 +254,10 @@
     }
   </style>
 
-<style id='ota-v131-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
+<style id='ota-v133-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
 
-<style id="idrisco-redesign-v131">
-/* ===== EDRISCO 2027 Executive Redesign (v131) — Zero Features Removed ===== */
+<style id="idrisco-redesign-v133">
+/* ===== EDRISCO 2027 Executive Redesign (v133) — Zero Features Removed ===== */
 :root {
   --idr-deep: #022c1e;
   --idr-emerald: #064e3b;
@@ -389,8 +389,8 @@ tbody tr:nth-child(even) {
 </style>
 
 
-<style id="idrisco-polish-v131">
-/* ===== EDRISCO v131 Visual Polish + Upgraded Login Modal ===== */
+<style id="idrisco-polish-v133">
+/* ===== EDRISCO v133 Visual Polish + Upgraded Login Modal ===== */
 #idrisco-auth-modal > div {
   border-radius: 26px !important;
   border: 2px solid #fbbf24 !important;
@@ -436,7 +436,7 @@ tbody tr:nth-child(even) {
 </style>
 
 
-<style id="idrisco-topbar-v131">
+<style id="idrisco-topbar-v133">
 #idrisco-top-account-bar {
   display: flex;
   align-items: center;
@@ -489,7 +489,7 @@ tbody tr:nth-child(even) {
 }
 </style>
 
-<script id="idrisco-iso-helper-v131">
+<script id="idrisco-iso-helper-v133">
 window.idriscoEmailKey = function(email) {
   return String(email || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
 };
@@ -514,11 +514,11 @@ window.idriscoMountTopAccountBar = function() {
 
 </head>
 <body>
-<!-- EDRISCO v131 Luxury Cinematic Splash Screen (60fps eased 0% -> 100%, ~3.2s) -->
-<style id="idrisco-splash-v131-css">
+<!-- EDRISCO v133 Luxury Cinematic Splash Screen (60fps eased 0% -> 100%, ~3.2s) -->
+<style id="idrisco-splash-v133-css">
   @keyframes idrHaloSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes idrPulseGlow { 0%,100% { opacity: .55; transform: scale(.96); } 50% { opacity: .95; transform: scale(1.04); } }
-  #idrisco-splash-v131 {
+  #idrisco-splash-v133 {
     position: fixed; inset: 0; z-index: 999999;
     background:
       radial-gradient(circle at 50% 34%, rgba(16,185,129,0.42) 0%, rgba(6,78,59,0.92) 42%, #021c14 100%);
@@ -527,29 +527,49 @@ window.idriscoMountTopAccountBar = function() {
     transition: opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1);
     overflow: hidden;
   }
-  #idrisco-splash-v131 .idr-ambient {
+  #idrisco-splash-v133 .idr-ambient {
     position: absolute; width: 320px; height: 320px; border-radius: 999px;
     background: radial-gradient(circle, rgba(251,191,36,0.28) 0%, rgba(16,185,129,0.12) 45%, transparent 70%);
     pointer-events: none; animation: idrPulseGlow 2.4s ease-in-out infinite;
   }
-  #idrisco-splash-v131 .idr-halo {
-    position: absolute; inset: -12px; border-radius: 999px;
-    border: 1.5px dashed rgba(254,240,138,0.42);
-    animation: idrHaloSpin 12s linear infinite;
+  #idrisco-splash-v133 .idr-halo {
+    position: absolute; inset: -14px; border-radius: 999px;
+    border: 2px dashed rgba(254,240,138,0.48);
+    box-shadow: 0 0 24px rgba(251,191,36,0.16), inset 0 0 18px rgba(16,185,129,0.22);
+    animation: idrHaloSpin 16s linear infinite;
+  }
+  #idrisco-splash-v133 .idr-halo-inner {
+    position: absolute; inset: 14px; border-radius: 999px;
+    border: 1px solid rgba(52,211,153,0.38);
+    animation: idrPulseGlow 2.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes idrGoldShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  #idrisco-splash-v133 h2 {
+    background-size: 200% auto !important;
+    animation: idrGoldShimmer 3.2s linear infinite;
+    filter: drop-shadow(0 2px 10px rgba(251,191,36,0.28));
+  }
+  #idrisco-splash-v133 #idr130-ring {
+    filter: drop-shadow(0 0 8px rgba(251,191,36,0.58));
   }
 </style>
-<div id="idrisco-splash-v131">
+<div id="idrisco-splash-v133">
   <div class="idr-ambient"></div>
 
   <!-- Top Mini Brand Badge -->
   <div style="position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(2,44,30,0.72);border:1px solid rgba(251,191,36,0.48);border-radius:999px;padding:5px 14px;margin-bottom:26px;font-size:11px;font-weight:800;color:#fde68a;box-shadow:0 6px 20px rgba(0,0,0,0.3);">
     <span style="width:7px;height:7px;border-radius:999px;background:#34d399;box-shadow:0 0 8px #34d399;"></span>
-    <span>الأردن • الإصدار v131</span>
+    <span>الأردن • الإصدار v133</span>
   </div>
 
   <!-- Dual-Ring Progress Circle with Official Idrisco Logo Inside -->
   <div style="position:relative;z-index:2;width:196px;height:196px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;">
     <div class="idr-halo"></div>
+    <div class="idr-halo-inner"></div>
     <svg viewBox="0 0 180 180" width="196" height="196" style="transform:rotate(-90deg);filter:drop-shadow(0 0 18px rgba(251,191,36,0.48));">
       <defs>
         <linearGradient id="idr130-grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -588,14 +608,14 @@ window.idriscoMountTopAccountBar = function() {
 </div>
 <script>
 (function() {
-  const splash = document.getElementById('idrisco-splash-v131');
+  const splash = document.getElementById('idrisco-splash-v133');
   const ring = document.getElementById('idr130-ring');
   const pctEl = document.getElementById('idr130-pct');
   const barEl = document.getElementById('idr130-bar');
   const stEl = document.getElementById('idr130-status');
   if (!splash || !ring || !pctEl) return;
   const CIRC = 490.09;
-  const DURATION = 3100; // smooth 3.1s cinematic progress
+  const DURATION = 3800; // balanced 3.8s smooth S-curve cinematic progress
   const start = performance.now ? performance.now() : Date.now();
   let done = false;
   const steps = [
@@ -631,7 +651,7 @@ window.idriscoMountTopAccountBar = function() {
     const elapsed = (now || Date.now()) - start;
     const t = Math.min(1, elapsed / DURATION);
     // Smooth cubic ease-out with slight pause feel near 88% before finishing cleanly
-    const eased = 1 - Math.pow(1 - t, 2.35);
+    const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     renderPct(eased * 100);
     if (t < 1 && !done) {
       (window.requestAnimationFrame || ((cb) => setTimeout(() => cb(Date.now()), 16)))(tick);
@@ -641,14 +661,14 @@ window.idriscoMountTopAccountBar = function() {
   }
   (window.requestAnimationFrame || ((cb) => setTimeout(() => cb(Date.now()), 16)))(tick);
   // Safety cap so it never hangs
-  setTimeout(closeSplash, 4200);
+  setTimeout(closeSplash, 5200);
 })();
 </script>
 
 
 
   <div class="app-shell">
-    <!-- Manager Lock / Splash Screen (v131 Emerald & Gold Executive Design) -->
+    <!-- Manager Lock / Splash Screen (v133 Emerald & Gold Executive Design) -->
     <section id="mgr-lock-screen" style="position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 20% 20%, rgba(16,185,129,0.42), transparent 48%),radial-gradient(circle at 82% 78%, rgba(251,191,36,0.22), transparent 46%),linear-gradient(155deg,#022c1e 0%,#064e3b 45%,#022217 100%);" class="mobile-safe-top mobile-safe-bottom text-white flex flex-col justify-between px-4 py-4 sm:px-8 sm:py-6 overflow-y-auto relative">
       <!-- Decorative Gold Curves & Soft Ambient Glow -->
       <svg aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.9;">
@@ -674,7 +694,7 @@ window.idriscoMountTopAccountBar = function() {
         </button>
         <div style="background:rgba(4,47,36,0.85);border:1.5px solid rgba(251,191,36,0.7);box-shadow:0 4px 16px rgba(0,0,0,0.35);" class="flex items-center gap-2 text-[11px] sm:text-xs font-extrabold text-amber-200 px-3.5 py-1.5 rounded-full">
           <span style="width:20px;height:20px;border-radius:999px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#022c1e;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;">↻</span>
-          <span>بوابة الإدارة v131</span>
+          <span>بوابة الإدارة v133</span>
         </div>
       </div>
 
@@ -781,7 +801,7 @@ window.idriscoMountTopAccountBar = function() {
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v131</span>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v133</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="متصل بالمزامنة"></span>
           </div>
           <p id="mgr-rep-subtitle" class="text-[11px] text-amber-300 truncate">متابعة المندوب: محمد الخليلي</p>
@@ -1301,6 +1321,40 @@ window.idriscoMountTopAccountBar = function() {
           return await res.json();
         } catch (e) { return null; }
       },
+      async pullFromFirebase(forceRefresh) {
+        if (!this.firebaseConfig.enabled) return null;
+        try {
+          const aq = this.authQuery();
+          const sep = aq ? '&' : '?';
+          const url = `${this.basePath()}.json${aq}${sep}t=${Date.now()}`;
+          let res = await fetch(url, { cache: 'no-store' });
+          if ((res.status === 401 || res.status === 403) && window.IdriscoAuth) {
+            await window.IdriscoAuth.refresh();
+            const aq2 = this.authQuery();
+            const sep2 = aq2 ? '&' : '?';
+            res = await fetch(`${this.basePath()}.json${aq2}${sep2}t=${Date.now()}`, { cache: 'no-store' });
+          }
+          if (!res.ok) return null;
+          const root = await res.json();
+          if (root && typeof root === 'object') {
+            this.applyCloudSnapshot(root, !!forceRefresh);
+          } else if (forceRefresh) {
+            // Truly empty new isolated rep account -> keep zeroed locally ONLY (never push zeroes to Firebase)
+            if (typeof mgrState !== 'undefined' && mgrState) {
+              mgrState.invoices = [];
+              mgrState.expenses = [];
+              mgrState.returns = [];
+              mgrState.repStocks = {};
+              mgrState.notifications = [];
+              if (Array.isArray(mgrState.products)) {
+                mgrState.products = mgrState.products.map(p => ({ ...p, stock: 0, qty: 0, repStock: 0, cartonStock: 0, packStock: 0 }));
+              }
+              if (typeof render === 'function') render();
+            }
+          }
+          return root;
+        } catch (e) { return null; }
+      },
       pushManagerUpdate(alertText) {
         const ts = Date.now();
         const payload = {
@@ -1318,7 +1372,7 @@ window.idriscoMountTopAccountBar = function() {
         this.fbPut('products', { list: mgrState.products || [], updatedAt: ts, by: this.clientId });
         this.fbPut('reps', { list: mgrState.reps || [], updatedAt: ts, by: this.clientId });
         this.fbPut('rep_stocks', { map: mgrState.repStocks || {}, updatedAt: ts, by: this.clientId });
-        // v131: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
+        // v133: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
         this.fbPut('settings', {
           repTarget: mgrState.repTarget,
           maxDiscountPct: mgrState.maxDiscountPct !== undefined ? mgrState.maxDiscountPct : 5,
@@ -1331,26 +1385,26 @@ window.idriscoMountTopAccountBar = function() {
         });
         this.fbPut('ping', { role: 'manager', ts });
       },
-      applyCloudSnapshot(root) {
+      applyCloudSnapshot(root, forceRefresh) {
         if (!root || typeof root !== 'object') return;
         const isFirst = !this._initialSyncDone;
         this._initialSyncDone = true;
         let updated = false;
         let notice = '';
         const _isEditingRepLoads = !!document.getElementById('rl-save');
-        if (!_isEditingRepLoads && root.reps && Array.isArray(root.reps.list) && root.reps.by !== this.clientId && root.reps.list.length > 0) {
+        if (!_isEditingRepLoads && root.reps && Array.isArray(root.reps.list) && (forceRefresh || root.reps.by !== this.clientId) && root.reps.list.length > 0) {
           if (JSON.stringify(mgrState.reps || []) !== JSON.stringify(root.reps.list)) {
             mgrState.reps = root.reps.list;
             updated = true;
           }
         }
-        if (!_isEditingRepLoads && root.rep_stocks && root.rep_stocks.map && typeof root.rep_stocks.map === 'object' && root.rep_stocks.by !== this.clientId) {
+        if (!_isEditingRepLoads && root.rep_stocks && root.rep_stocks.map && typeof root.rep_stocks.map === 'object' && (forceRefresh || root.rep_stocks.by !== this.clientId)) {
           if (JSON.stringify(mgrState.repStocks || {}) !== JSON.stringify(root.rep_stocks.map)) {
             mgrState.repStocks = root.rep_stocks.map;
             updated = true;
           }
         }
-        if (!pendingProductsSync && root.products && Array.isArray(root.products.list) && root.products.by !== this.clientId && String(root.products.by || '').startsWith('mgr-') && root.products.list.length > 0) {
+        if (!pendingProductsSync && root.products && Array.isArray(root.products.list) && (forceRefresh || root.products.by !== this.clientId) && String(root.products.by || '').startsWith('mgr-') && root.products.list.length > 0) {
           const merged = root.products.list.filter(p => p && p.id && p.name);
           if (JSON.stringify(mgrState.products) !== JSON.stringify(merged)) {
             mgrState.products = merged;
@@ -2083,7 +2137,7 @@ window.idriscoMountTopAccountBar = function() {
         ${false ? `
           <div class="bg-gradient-to-l from-emerald-600 to-emerald-800 text-white rounded-2xl p-3 shadow-md flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v131)</p>
+              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v133)</p>
               <p class="text-[10px] text-sky-100 truncate">${escapeHtml(availableMgrUpdate.notes || 'اضغط لتنزيل وتثبيت التحديث')}</p>
             </div>
             <button type="button" id="btn-mgr-install-update" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-xl shrink-0">تحديث الآن</button>
@@ -2630,7 +2684,7 @@ window.idriscoMountTopAccountBar = function() {
           const repsList = Array.isArray(mgrState.reps) ? mgrState.reps : [];
           let restoredTotalUnits = 0;
           candidates.forEach(inv => {
-            // v131: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
+            // v133: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
             const cleanRepName = String(inv.repName || '').trim();
             const matchedRep = repsList.find(r => r && r.id === inv.repId)
               || repsList.find(r => r && String(r.name || '').trim() === cleanRepName)
@@ -2698,7 +2752,7 @@ window.idriscoMountTopAccountBar = function() {
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-rose-700 flex items-center gap-1.5">
                 <i data-lucide="lock" class="w-4 h-4"></i>
-                <span>إغلاق اليوم وحفظ التقرير الكامل (v131)</span>
+                <span>إغلاق اليوم وحفظ التقرير الكامل (v133)</span>
               </h3>
               <button type="button" id="mcd-cancel" class="text-xs font-bold text-slate-500 px-2 py-1">إلغاء</button>
             </div>
@@ -4585,7 +4639,7 @@ window.idriscoMountTopAccountBar = function() {
     });
 
     document.getElementById('btn-mgr-unlock').addEventListener('click', tryUnlock);
-    // v131: PC Keyboard support for PIN lock screen
+    // v133: PC Keyboard support for PIN lock screen
     document.addEventListener('keydown', (ev) => {
       const lk = document.getElementById('mgr-lock-screen');
       if (!lk || lk.classList.contains('hidden')) return;
@@ -4939,7 +4993,7 @@ window.idriscoMountTopAccountBar = function() {
       document.body.appendChild(wrap);
     }
 
-    // === v131: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
+    // === v133: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
     window.buildIdriscoDailyClosure = function(invList, expList, dateStr, closedBy) {
       const invs = Array.isArray(invList) ? invList.filter(Boolean) : [];
       const exps = Array.isArray(expList) ? expList.filter(Boolean) : [];
@@ -5073,9 +5127,9 @@ window.idriscoMountTopAccountBar = function() {
   </script>
 
 <script>
-/* ===== EDRISCO v131 Firebase Auth Module (manager) ===== */
+/* ===== EDRISCO v133 Firebase Auth Module (manager) ===== */
 window.IdriscoAuth = (function() {
-  const STORE_KEY = 'idrisco_auth_session_v131_manager';
+  const STORE_KEY = 'idrisco_auth_session_v133_manager';
   const ADMIN_EMAIL = 'admin@idrisco.app';
   const ROLE = 'manager';
 
@@ -5337,8 +5391,17 @@ window.IdriscoAuth = (function() {
     ensureFreshToken();
     if (!getEmail()) {
       openModal();
-    } else if (typeof window.initMgrTrackedRepEmailPrompt === 'function') {
-      setTimeout(() => window.initMgrTrackedRepEmailPrompt(), 250);
+    } else {
+      setTimeout(() => {
+        try {
+          if (typeof MgrSyncService !== 'undefined' && typeof MgrSyncService.pullFromFirebase === 'function') {
+            MgrSyncService.pullFromFirebase(true);
+          }
+        } catch (e) {}
+      }, 600);
+      if (typeof window.initMgrTrackedRepEmailPrompt === 'function') {
+        setTimeout(() => window.initMgrTrackedRepEmailPrompt(), 350);
+      }
     }
   });
 
@@ -5357,7 +5420,7 @@ window.IdriscoAuth = (function() {
 </script>
 
 <script>
-/* ===== EDRISCO v131: Track Rep by Firebase Email (Manager) ===== */
+/* ===== EDRISCO v133: Track Rep by Firebase Email (Manager) ===== */
 (function() {
   const TRACK_KEY = 'idrisco_mgr_tracked_rep_email_v1';
   const HIST_KEY = 'idrisco_mgr_tracked_emails_hist_v1';
@@ -5375,9 +5438,16 @@ window.IdriscoAuth = (function() {
     } catch (e) { return ['ahmad@idrisco.app', 'test@idrisco.app']; }
   }
 
+  function nsOf(em) {
+    const c = String(em || '').trim().toLowerCase();
+    return (!c || window.idriscoIsPrimaryRep(c)) ? '__primary__' : window.idriscoEmailKey(c);
+  }
+
   function saveTrackedEmail(em) {
     const prev = window.getMgrTrackedRepEmail();
+    const prevNs = nsOf(prev);
     const clean = String(em || '').trim().toLowerCase();
+    const newNs = nsOf(clean);
     try {
       if (!clean) localStorage.removeItem(TRACK_KEY);
       else {
@@ -5388,35 +5458,35 @@ window.IdriscoAuth = (function() {
       }
     } catch (e) {}
     updateTrackPill();
-    if (prev !== clean) {
+    try {
+      const sub = document.getElementById('mgr-rep-subtitle');
+      if (sub) sub.textContent = (!clean || window.idriscoIsPrimaryRep(clean)) ? 'متابعة المندوب الرئيسي: أحمد إدريس' : ('حساب معزول: ' + clean);
+    } catch (e) {}
+
+    if (prevNs !== newNs) {
+      // Only fetch fresh data from the NEW namespace — NEVER write zeroes to Firebase!
       try {
         localStorage.removeItem('idrisco_mgr_last_clear_ts');
-        if (typeof mgrState !== 'undefined' && mgrState) {
-          mgrState.invoices = [];
-          mgrState.expenses = [];
-          mgrState.returns = [];
-          mgrState.repStocks = {};
-          mgrState.notifications = [];
-          if (Array.isArray(mgrState.products)) {
-            mgrState.products = mgrState.products.map(p => ({ ...p, stock: 0, qty: 0, repStock: 0, cartonStock: 0, packStock: 0 }));
-          }
-          if (typeof saveMgrState === 'function') saveMgrState();
+        if (typeof MgrSyncService !== 'undefined' && typeof MgrSyncService.pullFromFirebase === 'function') {
+          MgrSyncService.pullFromFirebase(true).then(() => {
+            try { if (typeof render === 'function') render(); } catch (e) {}
+          });
         }
-        const sub = document.getElementById('mgr-rep-subtitle');
-        if (sub) sub.textContent = clean ? ('حساب معزول: ' + clean) : 'متابعة المندوب الرئيسي: أحمد إدريس';
       } catch (e) {}
       try {
-        if (typeof MgrSyncService !== 'undefined' && typeof MgrSyncService.pullFromFirebase === 'function') {
-          MgrSyncService.pullFromFirebase();
+        if (typeof showToast === 'function') {
+          showToast(newNs === '__primary__' ? 'تم فتح حساب المندوب الرئيسي (ahmad@idrisco.app)' : ('تم فتح الحساب المعزول: ' + clean));
         }
       } catch (e) {}
+    } else {
+      // Same namespace (e.g. '' -> 'ahmad@idrisco.app') -> just refresh safely without clearing anything!
+      try {
+        if (typeof MgrSyncService !== 'undefined' && typeof MgrSyncService.pullFromFirebase === 'function') {
+          MgrSyncService.pullFromFirebase(true);
+        }
+        if (typeof render === 'function') render();
+      } catch (e) {}
     }
-    try {
-      if (typeof render === 'function') render();
-      if (typeof showToast === 'function') {
-        showToast(clean ? ('تم عزل لوحة المندوب: ' + clean) : 'المندوب الرئيسي (ahmad@idrisco.app)');
-      }
-    } catch (e) {}
   }
 
   function updateTrackPill() {
@@ -5503,7 +5573,7 @@ window.IdriscoAuth = (function() {
 </script>
 
 <script>
-/* ===== EDRISCO v131: Single-Device Lock + Per-Rep Email Notification Filter ===== */
+/* ===== EDRISCO v133: Single-Device Lock + Per-Rep Email Notification Filter ===== */
 window.IdriscoDeviceLock = (function() {
   const DEV_KEY = 'idrisco_device_id_v1';
   const BASE = 'https://mysupergame-bf2f1-default-rtdb.firebaseio.com/idrisco_sync/active_sessions';
@@ -5590,14 +5660,14 @@ window.IdriscoDeviceLock = (function() {
 
   // Wrap signIn once to claim single-device session automatically on login
   function hookSignIn() {
-    if (!window.IdriscoAuth || window.IdriscoAuth._v131Hooked) return;
+    if (!window.IdriscoAuth || window.IdriscoAuth._v133Hooked) return;
     const orig = window.IdriscoAuth.signIn;
     window.IdriscoAuth.signIn = async function(email, pass) {
       const s = await orig.call(window.IdriscoAuth, email, pass);
       await claimSession(s && s.email ? s.email : email);
       return s;
     };
-    window.IdriscoAuth._v131Hooked = true;
+    window.IdriscoAuth._v133Hooked = true;
   }
 
   window.addEventListener('load', () => {

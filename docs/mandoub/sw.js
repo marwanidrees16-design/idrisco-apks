@@ -1,4 +1,4 @@
-const CACHE_NAME = 'idrisco-mandoub-ota-v131';
+const CACHE_NAME = 'idrisco-mandoub-ota-v133';
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
