@@ -168,7 +168,7 @@
       contain-intrinsic-size: 130px;
     }
   
-    /* === IDRISCO 2027 v129 UNIFIED DESIGN & PERFORMANCE === */
+    /* === IDRISCO 2027 v131 UNIFIED DESIGN & PERFORMANCE === */
     :root {
       --idr-emerald-950: #022c22;
       --idr-emerald-800: #065f46;
@@ -254,10 +254,10 @@
     }
   </style>
 
-<style id='ota-v129-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
+<style id='ota-v131-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
 
-<style id="idrisco-redesign-v129">
-/* ===== EDRISCO 2027 Executive Redesign (v129) — Zero Features Removed ===== */
+<style id="idrisco-redesign-v131">
+/* ===== EDRISCO 2027 Executive Redesign (v131) — Zero Features Removed ===== */
 :root {
   --idr-deep: #022c1e;
   --idr-emerald: #064e3b;
@@ -389,8 +389,8 @@ tbody tr:nth-child(even) {
 </style>
 
 
-<style id="idrisco-polish-v129">
-/* ===== EDRISCO v129 Visual Polish + Upgraded Login Modal ===== */
+<style id="idrisco-polish-v131">
+/* ===== EDRISCO v131 Visual Polish + Upgraded Login Modal ===== */
 #idrisco-auth-modal > div {
   border-radius: 26px !important;
   border: 2px solid #fbbf24 !important;
@@ -435,80 +435,220 @@ tbody tr:nth-child(even) {
 }
 </style>
 
+
+<style id="idrisco-topbar-v131">
+#idrisco-top-account-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  background: linear-gradient(90deg, #022c22 0%, #064e3b 50%, #022c22 100%);
+  border-bottom: 1.5px solid rgba(251, 191, 36, 0.45);
+  flex-shrink: 0;
+  z-index: 28;
+  direction: rtl;
+  min-height: 32px;
+}
+#idrisco-top-account-bar #idrisco-auth-pill,
+#idrisco-top-account-bar #mgr-track-email-pill {
+  position: static !important;
+  inset: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  z-index: 1 !important;
+  margin: 0 !important;
+  padding: 4px 10px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  max-width: 52% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22) !important;
+  opacity: 1 !important;
+}
+#idrisco-top-account-bar .idrisco-iso-tag {
+  font-size: 10px;
+  font-weight: 800;
+  color: #fde68a;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
+}
+/* Ensure nothing ever floats over the bottom nav */
+#idrisco-auth-pill[style*="bottom:"],
+#mgr-track-email-pill[style*="bottom:"] {
+  display: none !important;
+}
+</style>
+
+<script id="idrisco-iso-helper-v131">
+window.idriscoEmailKey = function(email) {
+  return String(email || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+};
+window.idriscoIsPrimaryRep = function(email) {
+  var e = String(email || '').trim().toLowerCase();
+  return !e || e === 'ahmad@idrisco.app';
+};
+window.idriscoMountTopAccountBar = function() {
+  var existing = document.getElementById('idrisco-top-account-bar');
+  if (existing) return existing;
+  var hdr = document.querySelector('header');
+  var bar = document.createElement('div');
+  bar.id = 'idrisco-top-account-bar';
+  if (hdr && hdr.parentNode) {
+    hdr.parentNode.insertBefore(bar, hdr.nextSibling);
+  } else if (document.body) {
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  return bar;
+};
+</script>
+
 </head>
 <body>
-<!-- EDRISCO v129 Executive Circular Progress Splash Screen (0% -> 100%) -->
-<div id="idrisco-splash-v129" style="position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 38%, rgba(16,185,129,0.34) 0%, rgba(6,78,59,0.92) 45%, #022016 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;direction:rtl;font-family:inherit;transition:opacity 0.4s ease, transform 0.4s ease;color:#fff;text-align:center;padding:24px;">
-  <div style="position:relative;width:152px;height:152px;display:flex;align-items:center;justify-content:center;">
-    <svg viewBox="0 0 140 140" width="152" height="152" style="transform:rotate(-90deg);filter:drop-shadow(0 0 16px rgba(251,191,36,0.45));">
+<!-- EDRISCO v131 Luxury Cinematic Splash Screen (60fps eased 0% -> 100%, ~3.2s) -->
+<style id="idrisco-splash-v131-css">
+  @keyframes idrHaloSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes idrPulseGlow { 0%,100% { opacity: .55; transform: scale(.96); } 50% { opacity: .95; transform: scale(1.04); } }
+  #idrisco-splash-v131 {
+    position: fixed; inset: 0; z-index: 999999;
+    background:
+      radial-gradient(circle at 50% 34%, rgba(16,185,129,0.42) 0%, rgba(6,78,59,0.92) 42%, #021c14 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; direction: rtl; font-family: inherit; color: #fff; text-align: center;
+    transition: opacity 0.55s cubic-bezier(.4,0,.2,1), transform 0.55s cubic-bezier(.4,0,.2,1);
+    overflow: hidden;
+  }
+  #idrisco-splash-v131 .idr-ambient {
+    position: absolute; width: 320px; height: 320px; border-radius: 999px;
+    background: radial-gradient(circle, rgba(251,191,36,0.28) 0%, rgba(16,185,129,0.12) 45%, transparent 70%);
+    pointer-events: none; animation: idrPulseGlow 2.4s ease-in-out infinite;
+  }
+  #idrisco-splash-v131 .idr-halo {
+    position: absolute; inset: -12px; border-radius: 999px;
+    border: 1.5px dashed rgba(254,240,138,0.42);
+    animation: idrHaloSpin 12s linear infinite;
+  }
+</style>
+<div id="idrisco-splash-v131">
+  <div class="idr-ambient"></div>
+
+  <!-- Top Mini Brand Badge -->
+  <div style="position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(2,44,30,0.72);border:1px solid rgba(251,191,36,0.48);border-radius:999px;padding:5px 14px;margin-bottom:26px;font-size:11px;font-weight:800;color:#fde68a;box-shadow:0 6px 20px rgba(0,0,0,0.3);">
+    <span style="width:7px;height:7px;border-radius:999px;background:#34d399;box-shadow:0 0 8px #34d399;"></span>
+    <span>الأردن • الإصدار v131</span>
+  </div>
+
+  <!-- Dual-Ring Progress Circle with Official Idrisco Logo Inside -->
+  <div style="position:relative;z-index:2;width:196px;height:196px;display:flex;align-items:center;justify-content:center;margin-bottom:22px;">
+    <div class="idr-halo"></div>
+    <svg viewBox="0 0 180 180" width="196" height="196" style="transform:rotate(-90deg);filter:drop-shadow(0 0 18px rgba(251,191,36,0.48));">
       <defs>
-        <linearGradient id="idr-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fef08a"/>
-          <stop offset="50%" stop-color="#fbbf24"/>
+        <linearGradient id="idr130-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fef9c3"/>
+          <stop offset="45%" stop-color="#fbbf24"/>
           <stop offset="100%" stop-color="#10b981"/>
         </linearGradient>
       </defs>
-      <circle cx="70" cy="70" r="60" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="9"/>
-      <circle id="idr-splash-ring" cx="70" cy="70" r="60" fill="none" stroke="url(#idr-ring-grad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="376.99" stroke-dashoffset="376.99" style="transition:stroke-dashoffset 0.08s linear;"/>
+      <circle cx="90" cy="90" r="78" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="11"/>
+      <circle id="idr130-ring" cx="90" cy="90" r="78" fill="none" stroke="url(#idr130-grad)" stroke-width="11" stroke-linecap="round" stroke-dasharray="490.09" stroke-dashoffset="490.09"/>
     </svg>
-    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-      <span id="idr-splash-pct" style="font-size:32px;font-weight:900;color:#fef08a;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(251,191,36,0.5);">0%</span>
-      <span style="font-size:10px;font-weight:800;color:#a7f3d0;letter-spacing:0.6px;margin-top:2px;">v129</span>
+    <!-- Crisp Official Logo Jewel -->
+    <div style="position:absolute;width:118px;height:118px;border-radius:30px;background:linear-gradient(145deg,#fef08a,#f59e0b 48%,#059669);padding:3px;box-shadow:0 16px 38px rgba(0,0,0,0.48),0 0 28px rgba(251,191,36,0.28);display:flex;align-items:center;justify-content:center;">
+      <div style="width:100%;height:100%;border-radius:27px;background:#ffffff;padding:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+        <img src="data:image/jpeg;base64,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" alt="شعار إدريسكو" style="width:100%;height:100%;object-fit:contain;border-radius:14px;"/>
+      </div>
     </div>
   </div>
-  <div style="display:flex;flex-direction:column;gap:6px;align-items:center;">
-    <h2 style="margin:0;font-size:24px;font-weight:900;background:linear-gradient(180deg,#fef9c3,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">إدارة إدريسكو</h2>
-    <p id="idr-splash-status" style="margin:0;font-size:12.5px;font-weight:700;color:#d1fae5;">جاري تهيئة النظام...</p>
+
+  <!-- Percentage Pill -->
+  <div style="position:relative;z-index:2;display:inline-flex;align-items:baseline;gap:2px;background:rgba(2,44,30,0.85);border:1.5px solid rgba(251,191,36,0.62);border-radius:999px;padding:6px 20px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+    <span id="idr130-pct" style="font-size:28px;font-weight:900;color:#fef08a;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 0 12px rgba(251,191,36,0.5);">0</span>
+    <span style="font-size:15px;font-weight:900;color:#fbbf24;">%</span>
+  </div>
+
+  <!-- Brand Title & Status -->
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:300px;width:100%;">
+    <h2 style="margin:0;font-size:28px;font-weight:900;background:linear-gradient(180deg,#fef9c3 0%,#fbbf24 65%,#d97706 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.3px;">إدارة إدريسكو</h2>
+    <p style="margin:0;font-size:12px;font-weight:700;color:#a7f3d0;">لوحة التحكم بالمبيعات والمخزون والمتابعة</p>
+    <!-- Sleek Micro Progress Bar -->
+    <div style="width:210px;height:5px;border-radius:999px;background:rgba(255,255,255,0.12);overflow:hidden;margin-top:8px;">
+      <div id="idr130-bar" style="width:0%;height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#fbbf24,#fef08a);box-shadow:0 0 10px rgba(251,191,36,0.6);"></div>
+    </div>
+    <p id="idr130-status" style="margin:6px 0 0;font-size:12px;font-weight:700;color:#d1fae5;min-height:18px;">جاري تشغيل محرك إدريسكو...</p>
   </div>
 </div>
 <script>
 (function() {
-  const splash = document.getElementById('idrisco-splash-v129');
-  const ring = document.getElementById('idr-splash-ring');
-  const pctEl = document.getElementById('idr-splash-pct');
-  const stEl = document.getElementById('idr-splash-status');
+  const splash = document.getElementById('idrisco-splash-v131');
+  const ring = document.getElementById('idr130-ring');
+  const pctEl = document.getElementById('idr130-pct');
+  const barEl = document.getElementById('idr130-bar');
+  const stEl = document.getElementById('idr130-status');
   if (!splash || !ring || !pctEl) return;
-  const CIRC = 376.99;
-  let pct = 0;
-  let closed = false;
+  const CIRC = 490.09;
+  const DURATION = 3100; // smooth 3.1s cinematic progress
+  const start = performance.now ? performance.now() : Date.now();
+  let done = false;
   const steps = [
-    [25, 'جاري تهيئة النظام...'],
-    [55, 'التحقق من الأمان والجلسة...'],
-    [85, 'مزامنة البيانات...'],
-    [100, 'جاهز ✓']
+    [25, 'جاري تشغيل محرك إدريسكو...'],
+    [52, 'تأمين الجلسة والحساب...'],
+    [82, 'مزامنة الفواتير والمخزون...'],
+    [99, 'تجهيز الواجهة الاحترافية...'],
+    [100, 'مرحباً بك في إدريسكو ✓']
   ];
-  function setPct(v) {
-    pct = Math.max(0, Math.min(100, Math.round(v)));
-    ring.style.strokeDashoffset = String(CIRC * (1 - pct / 100));
-    pctEl.textContent = pct + '%';
+  function renderPct(p) {
+    const clamped = Math.max(0, Math.min(100, p));
+    const shown = Math.round(clamped);
+    ring.style.strokeDashoffset = String(CIRC * (1 - clamped / 100));
+    pctEl.textContent = String(shown);
+    if (barEl) barEl.style.width = clamped.toFixed(1) + '%';
     if (stEl) {
       for (const [lim, txt] of steps) {
-        if (pct <= lim) { stEl.textContent = txt; break; }
+        if (shown <= lim) { stEl.textContent = txt; break; }
       }
     }
   }
-  function finish() {
-    if (closed) return;
-    closed = true;
-    setPct(100);
+  function closeSplash() {
+    if (done) return;
+    done = true;
+    renderPct(100);
     setTimeout(() => {
       splash.style.opacity = '0';
-      splash.style.transform = 'scale(1.03)';
-      setTimeout(() => { try { splash.remove(); } catch (e) {} }, 420);
-    }, 180);
+      splash.style.transform = 'scale(1.035)';
+      setTimeout(() => { try { splash.remove(); } catch (e) {} }, 580);
+    }, 320);
   }
-  const iv = setInterval(() => {
-    if (pct >= 100) { clearInterval(iv); finish(); return; }
-    const step = pct < 60 ? 7 : (pct < 90 ? 5 : 4);
-    setPct(pct + step);
-  }, 45);
-  // Hard safety cap so splash never hangs even on slow phones/offline
-  setTimeout(() => { clearInterval(iv); finish(); }, 2400);
+  function tick(now) {
+    const elapsed = (now || Date.now()) - start;
+    const t = Math.min(1, elapsed / DURATION);
+    // Smooth cubic ease-out with slight pause feel near 88% before finishing cleanly
+    const eased = 1 - Math.pow(1 - t, 2.35);
+    renderPct(eased * 100);
+    if (t < 1 && !done) {
+      (window.requestAnimationFrame || ((cb) => setTimeout(() => cb(Date.now()), 16)))(tick);
+    } else {
+      closeSplash();
+    }
+  }
+  (window.requestAnimationFrame || ((cb) => setTimeout(() => cb(Date.now()), 16)))(tick);
+  // Safety cap so it never hangs
+  setTimeout(closeSplash, 4200);
 })();
 </script>
 
+
+
   <div class="app-shell">
-    <!-- Manager Lock / Splash Screen (v129 Emerald & Gold Executive Design) -->
+    <!-- Manager Lock / Splash Screen (v131 Emerald & Gold Executive Design) -->
     <section id="mgr-lock-screen" style="position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 20% 20%, rgba(16,185,129,0.42), transparent 48%),radial-gradient(circle at 82% 78%, rgba(251,191,36,0.22), transparent 46%),linear-gradient(155deg,#022c1e 0%,#064e3b 45%,#022217 100%);" class="mobile-safe-top mobile-safe-bottom text-white flex flex-col justify-between px-4 py-4 sm:px-8 sm:py-6 overflow-y-auto relative">
       <!-- Decorative Gold Curves & Soft Ambient Glow -->
       <svg aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.9;">
@@ -534,7 +674,7 @@ tbody tr:nth-child(even) {
         </button>
         <div style="background:rgba(4,47,36,0.85);border:1.5px solid rgba(251,191,36,0.7);box-shadow:0 4px 16px rgba(0,0,0,0.35);" class="flex items-center gap-2 text-[11px] sm:text-xs font-extrabold text-amber-200 px-3.5 py-1.5 rounded-full">
           <span style="width:20px;height:20px;border-radius:999px;background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#022c1e;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;">↻</span>
-          <span>بوابة الإدارة v129</span>
+          <span>بوابة الإدارة v131</span>
         </div>
       </div>
 
@@ -641,7 +781,7 @@ tbody tr:nth-child(even) {
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v129</span>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v131</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="متصل بالمزامنة"></span>
           </div>
           <p id="mgr-rep-subtitle" class="text-[11px] text-amber-300 truncate">متابعة المندوب: محمد الخليلي</p>
@@ -1116,7 +1256,12 @@ tbody tr:nth-child(even) {
         appId: "1:5765544366:web:d2bbfc91b7aa09f5eef03f"
       },
       basePath() {
-        return this.firebaseConfig.databaseURL.replace(/\/$/, '') + '/idrisco_sync';
+        const root = this.firebaseConfig.databaseURL.replace(/\/$/, '') + '/idrisco_sync';
+        const tracked = (typeof window.getMgrTrackedRepEmail === 'function') ? String(window.getMgrTrackedRepEmail() || '').trim().toLowerCase() : '';
+        if (tracked && !window.idriscoIsPrimaryRep(tracked)) {
+          return root + '/reps/' + window.idriscoEmailKey(tracked);
+        }
+        return root;
       },
       authQuery() {
         const tok = (window.IdriscoAuth && typeof window.IdriscoAuth.getToken === 'function') ? String(window.IdriscoAuth.getToken() || '').trim() : '';
@@ -1173,7 +1318,7 @@ tbody tr:nth-child(even) {
         this.fbPut('products', { list: mgrState.products || [], updatedAt: ts, by: this.clientId });
         this.fbPut('reps', { list: mgrState.reps || [], updatedAt: ts, by: this.clientId });
         this.fbPut('rep_stocks', { map: mgrState.repStocks || {}, updatedAt: ts, by: this.clientId });
-        // v129: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
+        // v131: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
         this.fbPut('settings', {
           repTarget: mgrState.repTarget,
           maxDiscountPct: mgrState.maxDiscountPct !== undefined ? mgrState.maxDiscountPct : 5,
@@ -1938,7 +2083,7 @@ tbody tr:nth-child(even) {
         ${false ? `
           <div class="bg-gradient-to-l from-emerald-600 to-emerald-800 text-white rounded-2xl p-3 shadow-md flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v129)</p>
+              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v131)</p>
               <p class="text-[10px] text-sky-100 truncate">${escapeHtml(availableMgrUpdate.notes || 'اضغط لتنزيل وتثبيت التحديث')}</p>
             </div>
             <button type="button" id="btn-mgr-install-update" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-xl shrink-0">تحديث الآن</button>
@@ -2485,7 +2630,7 @@ tbody tr:nth-child(even) {
           const repsList = Array.isArray(mgrState.reps) ? mgrState.reps : [];
           let restoredTotalUnits = 0;
           candidates.forEach(inv => {
-            // v129: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
+            // v131: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
             const cleanRepName = String(inv.repName || '').trim();
             const matchedRep = repsList.find(r => r && r.id === inv.repId)
               || repsList.find(r => r && String(r.name || '').trim() === cleanRepName)
@@ -2553,7 +2698,7 @@ tbody tr:nth-child(even) {
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-rose-700 flex items-center gap-1.5">
                 <i data-lucide="lock" class="w-4 h-4"></i>
-                <span>إغلاق اليوم وحفظ التقرير الكامل (v129)</span>
+                <span>إغلاق اليوم وحفظ التقرير الكامل (v131)</span>
               </h3>
               <button type="button" id="mcd-cancel" class="text-xs font-bold text-slate-500 px-2 py-1">إلغاء</button>
             </div>
@@ -4440,7 +4585,7 @@ tbody tr:nth-child(even) {
     });
 
     document.getElementById('btn-mgr-unlock').addEventListener('click', tryUnlock);
-    // v129: PC Keyboard support for PIN lock screen
+    // v131: PC Keyboard support for PIN lock screen
     document.addEventListener('keydown', (ev) => {
       const lk = document.getElementById('mgr-lock-screen');
       if (!lk || lk.classList.contains('hidden')) return;
@@ -4794,7 +4939,7 @@ tbody tr:nth-child(even) {
       document.body.appendChild(wrap);
     }
 
-    // === v129: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
+    // === v131: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
     window.buildIdriscoDailyClosure = function(invList, expList, dateStr, closedBy) {
       const invs = Array.isArray(invList) ? invList.filter(Boolean) : [];
       const exps = Array.isArray(expList) ? expList.filter(Boolean) : [];
@@ -4928,9 +5073,9 @@ tbody tr:nth-child(even) {
   </script>
 
 <script>
-/* ===== EDRISCO v129 Firebase Auth Module (manager) ===== */
+/* ===== EDRISCO v131 Firebase Auth Module (manager) ===== */
 window.IdriscoAuth = (function() {
-  const STORE_KEY = 'idrisco_auth_session_v129_manager';
+  const STORE_KEY = 'idrisco_auth_session_v131_manager';
   const ADMIN_EMAIL = 'admin@idrisco.app';
   const ROLE = 'manager';
 
@@ -5177,9 +5322,10 @@ window.IdriscoAuth = (function() {
     const pill = document.createElement('button');
     pill.type = 'button';
     pill.id = 'idrisco-auth-pill';
-    pill.style.cssText = 'position:fixed;bottom:14px;left:12px;z-index:9990;border:1.5px solid #34d399;color:#ffffff;border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,0.28);cursor:pointer;direction:rtl;opacity:0.93;';
+    pill.style.cssText = 'border:1.5px solid #34d399;color:#ffffff;cursor:pointer;direction:rtl;';
     pill.onclick = openModal;
-    document.body.appendChild(pill);
+    const bar = (typeof window.idriscoMountTopAccountBar === 'function') ? window.idriscoMountTopAccountBar() : document.body;
+    bar.appendChild(pill);
     updateBadge();
   }
 
@@ -5211,7 +5357,7 @@ window.IdriscoAuth = (function() {
 </script>
 
 <script>
-/* ===== EDRISCO v129: Track Rep by Firebase Email (Manager) ===== */
+/* ===== EDRISCO v131: Track Rep by Firebase Email (Manager) ===== */
 (function() {
   const TRACK_KEY = 'idrisco_mgr_tracked_rep_email_v1';
   const HIST_KEY = 'idrisco_mgr_tracked_emails_hist_v1';
@@ -5230,6 +5376,7 @@ window.IdriscoAuth = (function() {
   }
 
   function saveTrackedEmail(em) {
+    const prev = window.getMgrTrackedRepEmail();
     const clean = String(em || '').trim().toLowerCase();
     try {
       if (!clean) localStorage.removeItem(TRACK_KEY);
@@ -5241,10 +5388,33 @@ window.IdriscoAuth = (function() {
       }
     } catch (e) {}
     updateTrackPill();
+    if (prev !== clean) {
+      try {
+        localStorage.removeItem('idrisco_mgr_last_clear_ts');
+        if (typeof mgrState !== 'undefined' && mgrState) {
+          mgrState.invoices = [];
+          mgrState.expenses = [];
+          mgrState.returns = [];
+          mgrState.repStocks = {};
+          mgrState.notifications = [];
+          if (Array.isArray(mgrState.products)) {
+            mgrState.products = mgrState.products.map(p => ({ ...p, stock: 0, qty: 0, repStock: 0, cartonStock: 0, packStock: 0 }));
+          }
+          if (typeof saveMgrState === 'function') saveMgrState();
+        }
+        const sub = document.getElementById('mgr-rep-subtitle');
+        if (sub) sub.textContent = clean ? ('حساب معزول: ' + clean) : 'متابعة المندوب الرئيسي: أحمد إدريس';
+      } catch (e) {}
+      try {
+        if (typeof MgrSyncService !== 'undefined' && typeof MgrSyncService.pullFromFirebase === 'function') {
+          MgrSyncService.pullFromFirebase();
+        }
+      } catch (e) {}
+    }
     try {
       if (typeof render === 'function') render();
       if (typeof showToast === 'function') {
-        showToast(clean ? ('تتابع الآن المندوب: ' + clean) : 'تتابع الآن: جميع المندوبين');
+        showToast(clean ? ('تم عزل لوحة المندوب: ' + clean) : 'المندوب الرئيسي (ahmad@idrisco.app)');
       }
     } catch (e) {}
   }
@@ -5261,7 +5431,7 @@ window.IdriscoAuth = (function() {
     } else {
       pill.style.background = '#0f172a';
       pill.style.borderColor = '#34d399';
-      pill.innerHTML = '📧 كل المندوبين';
+      pill.innerHTML = '📧 الرئيسي (ahmad)';
       pill.title = 'اضغط لإدخال إيميل المندوب الذي تريد متابعته';
     }
   }
@@ -5287,7 +5457,7 @@ window.IdriscoAuth = (function() {
         </div>
         <div style="display:flex;gap:8px;">
           <button type="button" id="mte-save" style="flex:1;background:linear-gradient(135deg,#047857,#065f46);color:#fff;border:none;border-radius:12px;padding:10px;font-size:12.5px;font-weight:900;cursor:pointer;">متابعة هذا المندوب</button>
-          <button type="button" id="mte-all" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer;">الكل</button>
+          <button type="button" id="mte-all" style="background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;cursor:pointer;">الرئيسي</button>
         </div>
       </div>
     `;
@@ -5321,9 +5491,10 @@ window.IdriscoAuth = (function() {
     const pill = document.createElement('button');
     pill.type = 'button';
     pill.id = 'mgr-track-email-pill';
-    pill.style.cssText = 'position:fixed;bottom:48px;left:12px;z-index:9989;border:1.5px solid #fbbf24;color:#ffffff;border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,0.28);cursor:pointer;direction:rtl;opacity:0.95;';
+    pill.style.cssText = 'border:1.5px solid #fbbf24;color:#ffffff;cursor:pointer;direction:rtl;';
     pill.onclick = window.openMgrTrackEmailModal;
-    document.body.appendChild(pill);
+    const bar = (typeof window.idriscoMountTopAccountBar === 'function') ? window.idriscoMountTopAccountBar() : document.body;
+    bar.insertBefore(pill, bar.firstChild);
     updateTrackPill();
   }
 
@@ -5332,7 +5503,7 @@ window.IdriscoAuth = (function() {
 </script>
 
 <script>
-/* ===== EDRISCO v129: Single-Device Lock + Per-Rep Email Notification Filter ===== */
+/* ===== EDRISCO v131: Single-Device Lock + Per-Rep Email Notification Filter ===== */
 window.IdriscoDeviceLock = (function() {
   const DEV_KEY = 'idrisco_device_id_v1';
   const BASE = 'https://mysupergame-bf2f1-default-rtdb.firebaseio.com/idrisco_sync/active_sessions';
@@ -5419,14 +5590,14 @@ window.IdriscoDeviceLock = (function() {
 
   // Wrap signIn once to claim single-device session automatically on login
   function hookSignIn() {
-    if (!window.IdriscoAuth || window.IdriscoAuth._v129Hooked) return;
+    if (!window.IdriscoAuth || window.IdriscoAuth._v131Hooked) return;
     const orig = window.IdriscoAuth.signIn;
     window.IdriscoAuth.signIn = async function(email, pass) {
       const s = await orig.call(window.IdriscoAuth, email, pass);
       await claimSession(s && s.email ? s.email : email);
       return s;
     };
-    window.IdriscoAuth._v129Hooked = true;
+    window.IdriscoAuth._v131Hooked = true;
   }
 
   window.addEventListener('load', () => {
