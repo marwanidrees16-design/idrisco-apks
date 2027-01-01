@@ -168,7 +168,7 @@
       contain-intrinsic-size: 130px;
     }
   
-    /* === IDRISCO 2027 v121 UNIFIED DESIGN & PERFORMANCE === */
+    /* === IDRISCO 2027 v122 UNIFIED DESIGN & PERFORMANCE === */
     :root {
       --idr-emerald-950: #022c22;
       --idr-emerald-800: #065f46;
@@ -253,13 +253,15 @@
       }
     }
   </style>
+
+<style id='ota-v122-fix'>#mgr-update-banner,#rep-update-banner{display:none!important;}</style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Manager Lock / Splash Screen (v121 Executive Design) -->
+    <!-- Manager Lock / Splash Screen (v122 Executive Design) -->
     <section id="mgr-lock-screen" style="position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 20% 10%, rgba(16,185,129,0.28), transparent 45%),radial-gradient(circle at 85% 90%, rgba(245,158,11,0.22), transparent 45%),linear-gradient(160deg,#021d17 0%,#063a2e 48%,#0b1526 100%);" class="mobile-safe-top mobile-safe-bottom text-white flex flex-col items-center justify-between px-4 py-5 sm:p-8 text-center overflow-y-auto">
       <div class="w-full max-w-md flex justify-between items-center shrink-0">
-        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(251,191,36,0.45);" class="text-[11px] sm:text-xs font-extrabold text-amber-300 px-3.5 py-1.5 rounded-full tracking-wide">بوابة الإدارة • v121</span>
+        <span style="background:rgba(255,255,255,0.08);border:1px solid rgba(251,191,36,0.45);" class="text-[11px] sm:text-xs font-extrabold text-amber-300 px-3.5 py-1.5 rounded-full tracking-wide">بوابة الإدارة • v122</span>
         <span style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);" class="text-[11px] sm:text-xs font-bold text-emerald-100/90 px-3 py-1.5 rounded-full">إدريسكو • الأردن</span>
       </div>
 
@@ -321,7 +323,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v121</span>
+            <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">لوحة مدير ادريسكو</h1><span class="text-[9px] font-bold bg-white/20 text-amber-200 px-1.5 py-0.5 rounded-md shrink-0">v122</span>
             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="متصل بالمزامنة"></span>
           </div>
           <p id="mgr-rep-subtitle" class="text-[11px] text-amber-300 truncate">متابعة المندوب: محمد الخليلي</p>
@@ -379,7 +381,7 @@
 
   <script>
     const MGR_STORAGE_KEY = 'idrisco_manager_app_v1';
-    const MGR_APP_VERSION = '2.4.0';
+    const MGR_APP_VERSION = '2.4.999'; // Live OTA mode: silences old APK-download banner
 
     const BRAND_ORDER_RULES = [
       { key: 'ال دي', test: n => /^(ال دي|ld\b)/i.test(n) },
@@ -853,7 +855,7 @@
         this.fbPut('products', { list: mgrState.products || [], updatedAt: ts, by: this.clientId });
         this.fbPut('reps', { list: mgrState.reps || [], updatedAt: ts, by: this.clientId });
         this.fbPut('rep_stocks', { map: mgrState.repStocks || {}, updatedAt: ts, by: this.clientId });
-        // v121: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
+        // v122: Do not race-overwrite remote invoices on unrelated Manager saves; push only explicit changes/closes.
         this.fbPut('settings', {
           repTarget: mgrState.repTarget,
           maxDiscountPct: mgrState.maxDiscountPct !== undefined ? mgrState.maxDiscountPct : 5,
@@ -1618,7 +1620,7 @@
         ${!IS_DESKTOP_APP && availableMgrUpdate && availableMgrUpdate.apkUrl ? `
           <div class="bg-gradient-to-l from-emerald-600 to-emerald-800 text-white rounded-2xl p-3 shadow-md flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-extrabold">🚀 يتوفر تحديث جديد لتطبيق المدير (${escapeHtml(availableMgrUpdate.version || 'جديد')})</p>
+              <p class="text-xs font-extrabold">✓ التطبيق يعمل بالتحديث التلقائي المباشر (v122)</p>
               <p class="text-[10px] text-sky-100 truncate">${escapeHtml(availableMgrUpdate.notes || 'اضغط لتنزيل وتثبيت التحديث')}</p>
             </div>
             <button type="button" id="btn-mgr-install-update" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-xl shrink-0">تحديث الآن</button>
@@ -2165,7 +2167,7 @@
           const repsList = Array.isArray(mgrState.reps) ? mgrState.reps : [];
           let restoredTotalUnits = 0;
           candidates.forEach(inv => {
-            // v121: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
+            // v122: Resolve actual rep.id (mgrState.repStocks is keyed by rep.id, NOT repName!)
             const cleanRepName = String(inv.repName || '').trim();
             const matchedRep = repsList.find(r => r && r.id === inv.repId)
               || repsList.find(r => r && String(r.name || '').trim() === cleanRepName)
@@ -2233,7 +2235,7 @@
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-rose-700 flex items-center gap-1.5">
                 <i data-lucide="lock" class="w-4 h-4"></i>
-                <span>إغلاق اليوم وحفظ التقرير الكامل (v121)</span>
+                <span>إغلاق اليوم وحفظ التقرير الكامل (v122)</span>
               </h3>
               <button type="button" id="mcd-cancel" class="text-xs font-bold text-slate-500 px-2 py-1">إلغاء</button>
             </div>
@@ -4120,7 +4122,7 @@
     });
 
     document.getElementById('btn-mgr-unlock').addEventListener('click', tryUnlock);
-    // v121: PC Keyboard support for PIN lock screen
+    // v122: PC Keyboard support for PIN lock screen
     document.addEventListener('keydown', (ev) => {
       const lk = document.getElementById('mgr-lock-screen');
       if (!lk || lk.classList.contains('hidden')) return;
@@ -4474,7 +4476,7 @@
       document.body.appendChild(wrap);
     }
 
-    // === v121: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
+    // === v122: Structured Daily Closure Builder + Historical Closed Days Viewer + Safe Backup ===
     window.buildIdriscoDailyClosure = function(invList, expList, dateStr, closedBy) {
       const invs = Array.isArray(invList) ? invList.filter(Boolean) : [];
       const exps = Array.isArray(expList) ? expList.filter(Boolean) : [];
@@ -4608,9 +4610,9 @@
   </script>
 
 <script>
-/* ===== EDRISCO v121 Firebase Auth Module (manager) ===== */
+/* ===== EDRISCO v122 Firebase Auth Module (manager) ===== */
 window.IdriscoAuth = (function() {
-  const STORE_KEY = 'idrisco_auth_session_v121_manager';
+  const STORE_KEY = 'idrisco_auth_session_v122_manager';
   const ADMIN_EMAIL = 'admin@idrisco.app';
   const ROLE = 'manager';
 
